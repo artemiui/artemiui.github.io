@@ -8,12 +8,19 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/3/9/3/5/0/39350--500-days-of-summer-0-230-0-345-crop.jpg?v=05995ae0b3"
   },
   {
-    "title": "Obsession",
+    "title": "[Oshi no Ko]",
+    "type": "manga",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-WqmmwZ4nMzAy.png",
+    "total episodes": "168",
+    "body": "#anime"
+  },
+  {
+    "title": "[REC]",
     "type": "movie",
-    "rating": "5.0",
-    "started": "03-08-2026",
-    "completed": "03-08-2026",
-    "cover_link": "https://upload.wikimedia.org/wikipedia/en/0/05/Obsession_theatrical_poster.jpeg"
+    "rating": "2.5",
+    "started": "04-07-2023",
+    "completed": "04-07-2023",
+    "cover_link": "https://a.ltrbxd.com/resized/sm/upload/wc/8v/37/hl/cOW5Oc3vnjD2QgK68BUvm6GGLZ4-0-230-0-345-crop.jpg?v=afc2876405"
   },
   {
     "title": "10 Things I Hate About You",
@@ -150,6 +157,14 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6kqt.jpg"
   },
   {
+    "title": "Angel Beats!",
+    "type": "movie",
+    "rating": "4.5",
+    "started": "02-08-2025",
+    "completed": "02-08-2025",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/6/1/0/9/5/4/610954-angel-beats--0-230-0-345-crop.jpg?v=4f09b90073"
+  },
+  {
     "title": "Angel Beats! Another Epilogue",
     "type": "anime",
     "rating": "4",
@@ -159,12 +174,9 @@
     "body": "#anime"
   },
   {
-    "title": "Angel Beats!",
-    "type": "movie",
-    "rating": "4.5",
-    "started": "02-08-2025",
-    "completed": "02-08-2025",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/6/1/0/9/5/4/610954-angel-beats--0-230-0-345-crop.jpg?v=4f09b90073"
+    "title": "Angry Birds",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4adm.jpg"
   },
   {
     "title": "Angry Birds Friends",
@@ -180,9 +192,13 @@
     "type": "game"
   },
   {
-    "title": "Angry Birds",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4adm.jpg"
+    "title": "Another",
+    "type": "anime",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11111-gvvE5bBYsyFo.png",
+    "eps": "12",
+    "total episodes": "12",
+    "body": "#anime"
   },
   {
     "title": "Another World",
@@ -190,15 +206,6 @@
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx111733-0nvIm7cJ7BGq.jpg",
     "eps": "3",
     "total episodes": "3",
-    "body": "#anime"
-  },
-  {
-    "title": "Another",
-    "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11111-gvvE5bBYsyFo.png",
-    "eps": "12",
-    "total episodes": "12",
     "body": "#anime"
   },
   {
@@ -332,6 +339,12 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1xbu.jpg"
   },
   {
+    "title": "Berserk",
+    "type": "manga",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx33-PSwfE5B0gejI.jpg",
+    "body": "#anime"
+  },
+  {
     "title": "Berserk Ougon Jidai-hen I - Haou no Tamago",
     "type": "anime",
     "rating": "4.5",
@@ -356,12 +369,6 @@
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b12115-pslMEaGV6gpf.jpg",
     "eps": "1",
     "total episodes": "1",
-    "body": "#anime"
-  },
-  {
-    "title": "Berserk",
-    "type": "manga",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx33-PSwfE5B0gejI.jpg",
     "body": "#anime"
   },
   {
@@ -432,6 +439,15 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/2/2/4/6/5/9/224659-boy-gising--0-230-0-345-crop.jpg?v=7d5fca80b2"
   },
   {
+    "title": "Bungou Stray Dogs",
+    "type": "anime",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21311-hAXyT8Yoh6G9.jpg",
+    "eps": "12",
+    "total episodes": "12",
+    "body": "#anime"
+  },
+  {
     "title": "Bungou Stray Dogs 2nd Season",
     "type": "anime",
     "rating": "5",
@@ -445,15 +461,6 @@
     "type": "anime",
     "rating": "4.5",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx103223-bfdnnKWxE4YE.jpg",
-    "eps": "12",
-    "total episodes": "12",
-    "body": "#anime"
-  },
-  {
-    "title": "Bungou Stray Dogs",
-    "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21311-hAXyT8Yoh6G9.jpg",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
@@ -476,14 +483,14 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wky.jpg"
   },
   {
-    "title": "Call of Duty Black Ops 2",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkv.jpg"
-  },
-  {
     "title": "Call of Duty Black Ops",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkl.jpg"
+  },
+  {
+    "title": "Call of Duty Black Ops 2",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkv.jpg"
   },
   {
     "title": "Call of Duty Ghosts",
@@ -503,16 +510,16 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wkn.jpg"
   },
   {
+    "title": "Call of Duty World at War",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wl8.jpg"
+  },
+  {
     "title": "Call of Duty: Modern Warfare 4 2026",
     "type": "game",
     "started": "30-10-2026",
     "completed": "30-10-2026",
     "cover_link": "https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/home/hero/MW4LP_BGHero_XL.webp"
-  },
-  {
-    "title": "Call of Duty World at War",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1wl8.jpg"
   },
   {
     "title": "Cars 2",
@@ -531,14 +538,6 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/2/8/9/6/5/28965-catch-me-if-you-can-0-230-0-345-crop.jpg?v=87cab86a7a"
   },
   {
-    "title": "Chainsaw Man The Movie Reze Arc",
-    "type": "movie",
-    "rating": "5.0",
-    "started": "23-12-2025",
-    "completed": "23-12-2025",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/1/0/2/6/7/3/1102673-chainsaw-man-the-movie-reze-arc-0-230-0-345-crop.jpg?v=d9227a11bd"
-  },
-  {
     "title": "Chainsaw Man",
     "type": "manga",
     "rating": "4.5",
@@ -546,6 +545,14 @@
     "eps": "11",
     "total episodes": "11",
     "body": "#anime #manga"
+  },
+  {
+    "title": "Chainsaw Man The Movie Reze Arc",
+    "type": "movie",
+    "rating": "5.0",
+    "started": "23-12-2025",
+    "completed": "23-12-2025",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/1/0/2/6/7/3/1102673-chainsaw-man-the-movie-reze-arc-0-230-0-345-crop.jpg?v=d9227a11bd"
   },
   {
     "title": "Charlotte",
@@ -565,15 +572,6 @@
     "cover_link": "https://a.ltrbxd.com/resized/sm/upload/ju/ac/6a/yi/lg7s7U1FQtB4VbLzvFUSgDX0frZ-0-230-0-345-crop.jpg?v=e4053ab6bf"
   },
   {
-    "title": "Chuunibyou demo Koi ga Shitai! Ren",
-    "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18671-RVIY9TGd737H.jpg",
-    "eps": "12",
-    "total episodes": "12",
-    "body": "#anime"
-  },
-  {
     "title": "Chuunibyou demo Koi ga Shitai!",
     "type": "anime",
     "rating": "4",
@@ -583,12 +581,13 @@
     "body": "#anime"
   },
   {
-    "title": "Cloudy with a Chance of Meatballs 2",
-    "type": "movie",
-    "rating": "3.0",
-    "started": "09-06-2025",
-    "completed": "09-06-2025",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/8/7/9/4/4/87944-cloudy-with-a-chance-of-meatballs-2-0-230-0-345-crop.jpg?v=64fdde0c19"
+    "title": "Chuunibyou demo Koi ga Shitai! Ren",
+    "type": "anime",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18671-RVIY9TGd737H.jpg",
+    "eps": "12",
+    "total episodes": "12",
+    "body": "#anime"
   },
   {
     "title": "Cloudy with a Chance of Meatballs",
@@ -597,6 +596,14 @@
     "started": "09-06-2025",
     "completed": "09-06-2025",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/3/7/6/9/6/37696-cloudy-with-a-chance-of-meatballs-0-230-0-345-crop.jpg?v=2352e21a4c"
+  },
+  {
+    "title": "Cloudy with a Chance of Meatballs 2",
+    "type": "movie",
+    "rating": "3.0",
+    "started": "09-06-2025",
+    "completed": "09-06-2025",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/8/7/9/4/4/87944-cloudy-with-a-chance-of-meatballs-2-0-230-0-345-crop.jpg?v=64fdde0c19"
   },
   {
     "title": "Companion",
@@ -675,14 +682,14 @@
     "cover_link": "https://www.cyberpunk.net/build/images/edgerunners2/swiper/1-584a6f02.jpg"
   },
   {
-    "title": "Cytus II",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1n4g.jpg"
-  },
-  {
     "title": "Cytus",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1n4j.jpg"
+  },
+  {
+    "title": "Cytus II",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1n4g.jpg"
   },
   {
     "title": "Dareka no Manazashi",
@@ -719,19 +726,19 @@
     "body": "#anime"
   },
   {
+    "title": "Date A Live",
+    "type": "anime",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15583-Sxd2J4RJdRhj.jpg",
+    "eps": "12",
+    "total episodes": "12",
+    "body": "#anime"
+  },
+  {
     "title": "Date A Live DATE TO DATE",
     "type": "anime",
     "rating": "3.5",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx17641-q5VVIoHcFZAZ.jpg",
-    "eps": "1",
-    "total episodes": "1",
-    "body": "#anime"
-  },
-  {
-    "title": "Date A Live II Kurumi Star Festival",
-    "type": "anime",
-    "rating": "5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20767-kvu80j0CZx7C.png",
     "eps": "1",
     "total episodes": "1",
     "body": "#anime"
@@ -746,21 +753,21 @@
     "body": "#anime"
   },
   {
+    "title": "Date A Live II Kurumi Star Festival",
+    "type": "anime",
+    "rating": "5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20767-kvu80j0CZx7C.png",
+    "eps": "1",
+    "total episodes": "1",
+    "body": "#anime"
+  },
+  {
     "title": "Date A Live Movie Mayuri Judgement",
     "type": "anime",
     "rating": "3.5",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20741-WdThAhseSo1y.jpg",
     "eps": "1",
     "total episodes": "1",
-    "body": "#anime"
-  },
-  {
-    "title": "Date A Live",
-    "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx15583-Sxd2J4RJdRhj.jpg",
-    "eps": "12",
-    "total episodes": "12",
     "body": "#anime"
   },
   {
@@ -830,14 +837,14 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co6v07.jpg"
   },
   {
-    "title": "ELDEN RING Nightreign",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.jpg"
-  },
-  {
     "title": "ELDEN RING",
     "type": "game",
     "rating": "5",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.jpg"
+  },
+  {
+    "title": "ELDEN RING Nightreign",
+    "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4jni.jpg"
   },
   {
@@ -903,6 +910,14 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/6/3/6/7/6/1/636761-evil-dead-rise-0-230-0-345-crop.jpg?v=51a7fe0b29"
   },
   {
+    "title": "F1",
+    "type": "movie",
+    "rating": "4.0",
+    "started": "29-06-2025",
+    "completed": "29-06-2025",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-the-movie-0-230-0-345-crop.jpg?v=f5ae2b99b9"
+  },
+  {
     "title": "F1 2020",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2kts.jpg"
@@ -911,14 +926,6 @@
     "title": "F1 22",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4r57.jpg"
-  },
-  {
-    "title": "F1",
-    "type": "movie",
-    "rating": "4.0",
-    "started": "29-06-2025",
-    "completed": "29-06-2025",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/8/1/7/9/7/7/817977-f1-the-movie-0-230-0-345-crop.jpg?v=f5ae2b99b9"
   },
   {
     "title": "Fallen Angels",
@@ -958,6 +965,11 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/4/1/6/0/6/0/1416060-finding-nellie-0-230-0-345-crop.jpg?v=8f44c30b27"
   },
   {
+    "title": "Five Nights at Freddy's",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8efb.jpg"
+  },
+  {
     "title": "Five Nights at Freddy's 2",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8efd.jpg"
@@ -988,11 +1000,6 @@
     "title": "Five Nights at Freddy's WORLD",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4hes.jpg"
-  },
-  {
-    "title": "Five Nights at Freddy's",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8efb.jpg"
   },
   {
     "title": "flesh, blood, & concrete",
@@ -1135,15 +1142,15 @@
     "body": "#anime"
   },
   {
+    "title": "HALF LIFE",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coag8n.jpg"
+  },
+  {
     "title": "HALF LIFE 2",
     "type": "game",
     "rating": "5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1nmw.jpg"
-  },
-  {
-    "title": "HALF LIFE",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coag8n.jpg"
   },
   {
     "title": "Hana & Alice",
@@ -1235,20 +1242,20 @@
     "cover_link": "https://a.ltrbxd.com/resized/sm/upload/au/nb/i6/lq/fsoTLnUXEUTNuVCBxAJMY0HPPd-0-230-0-345-crop.jpg?v=16789732be"
   },
   {
-    "title": "High School DxD NEW",
+    "title": "High School DxD",
     "type": "anime",
     "rating": "4.5",
-    "completed": "2 18- 4-27",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx15451-A5T54vmxUq9t.jpg",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx11617-nmxMU9Zh3H5R.jpg",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
   },
   {
-    "title": "High School DxD",
+    "title": "High School DxD NEW",
     "type": "anime",
     "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx11617-nmxMU9Zh3H5R.jpg",
+    "completed": "2 18- 4-27",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx15451-A5T54vmxUq9t.jpg",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
@@ -1265,19 +1272,19 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co24c1.jpg"
   },
   {
-    "title": "Himouto! Umaru-chan R",
+    "title": "Himouto! Umaru-chan",
     "type": "anime",
     "rating": "3.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98572-zJQd23nzJips.jpg",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20987-9Tq7kZTeJPMo.jpg",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
   },
   {
-    "title": "Himouto! Umaru-chan",
+    "title": "Himouto! Umaru-chan R",
     "type": "anime",
     "rating": "3.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20987-9Tq7kZTeJPMo.jpg",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx98572-zJQd23nzJips.jpg",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
@@ -1352,11 +1359,6 @@
     "body": "#anime"
   },
   {
-    "title": "hyouka (ln)",
-    "type": "light novel",
-    "cover_link": "https://www.baka-tsuki.org/project/thumb.php?f=Hyouka_01.jpg&width=1200"
-  },
-  {
     "title": "Hyouka",
     "type": "anime",
     "rating": "4.5",
@@ -1364,6 +1366,11 @@
     "eps": "22",
     "total episodes": "22",
     "body": "#anime"
+  },
+  {
+    "title": "hyouka (ln)",
+    "type": "light novel",
+    "cover_link": "https://www.baka-tsuki.org/project/thumb.php?f=Hyouka_01.jpg&width=1200"
   },
   {
     "title": "I Give My First Love to You",
@@ -1455,14 +1462,6 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2lsy.jpg"
   },
   {
-    "title": "It Chapter Two",
-    "type": "movie",
-    "rating": "4.0",
-    "started": "03-12-2025",
-    "completed": "03-12-2025",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/4/0/5/5/4/5/405545-it-chapter-two-0-230-0-345-crop.jpg?v=727cc83650"
-  },
-  {
     "title": "It",
     "type": "movie",
     "rating": "4.0",
@@ -1471,12 +1470,12 @@
     "cover_link": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvpERUb16MoY0Av7-u1pBfDe1Oo5cJY0Aflu-OfHPxaw&s"
   },
   {
-    "title": "Itou Junji Collection - Tomie",
-    "type": "anime",
-    "rating": "2",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101016-VM4HXz6S5myf.jpg",
-    "eps": "2",
-    "total episodes": "2"
+    "title": "It Chapter Two",
+    "type": "movie",
+    "rating": "4.0",
+    "started": "03-12-2025",
+    "completed": "03-12-2025",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/4/0/5/5/4/5/405545-it-chapter-two-0-230-0-345-crop.jpg?v=727cc83650"
   },
   {
     "title": "Itou Junji Collection",
@@ -1486,6 +1485,14 @@
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
+  },
+  {
+    "title": "Itou Junji Collection - Tomie",
+    "type": "anime",
+    "rating": "2",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b101016-VM4HXz6S5myf.jpg",
+    "eps": "2",
+    "total episodes": "2"
   },
   {
     "title": "Jigokusei Remina",
@@ -1518,6 +1525,16 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/0/0/7/3/4/100734-joker-0-230-0-345-crop.jpg?v=2f66b8078f"
   },
   {
+    "title": "Jujutsu Kaisen",
+    "type": "manga",
+    "rating": "4",
+    "started": "2 22- 8- 3",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
+    "eps": "2 2",
+    "total episodes": "272",
+    "body": "#anime"
+  },
+  {
     "title": "Jujutsu Kaisen 0",
     "type": "manga",
     "completed": "2 22- 8-1",
@@ -1547,16 +1564,6 @@
     "body": "#anime"
   },
   {
-    "title": "Jujutsu Kaisen",
-    "type": "manga",
-    "rating": "4",
-    "started": "2 22- 8- 3",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg",
-    "eps": "2 2",
-    "total episodes": "272",
-    "body": "#anime"
-  },
-  {
     "title": "Jumyou wo Kaitotte Moratta. Ichinen ni Tsuki, Ichimanen de.",
     "type": "manga",
     "cover_link": "https://upload.wikimedia.org/wikipedia/en/1/1c/Threedaysofhap.jpeg",
@@ -1570,6 +1577,15 @@
     "started": "09-05-2024",
     "completed": "09-05-2024",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/0/7/6/7/0/107670-justice-league-0-230-0-345-crop.jpg?v=fd3f95cbb0"
+  },
+  {
+    "title": "K",
+    "type": "anime",
+    "rating": "4",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14467-TQjwOvq4jkYS.png",
+    "eps": "13",
+    "total episodes": "13",
+    "body": "#anime"
   },
   {
     "title": "K MISSING KINGS",
@@ -1588,15 +1604,6 @@
     "eps": "3",
     "total episodes": "13",
     "body": "#anime#anime"
-  },
-  {
-    "title": "K",
-    "type": "anime",
-    "rating": "4",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14467-TQjwOvq4jkYS.png",
-    "eps": "13",
-    "total episodes": "13",
-    "body": "#anime"
   },
   {
     "title": "Kaguya-hime no Monogatari",
@@ -1626,19 +1633,19 @@
     "body": "#anime"
   },
   {
-    "title": "Kakegurui ÃÃ",
+    "title": "Kakegurui",
     "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100876-RfvmpW1B8bDQ.png",
+    "rating": "4",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
   },
   {
-    "title": "Kakegurui",
+    "title": "Kakegurui ÃÃ",
     "type": "anime",
-    "rating": "4",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/b98314-TSJykxVwCCQN.jpg",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100876-RfvmpW1B8bDQ.png",
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
@@ -1731,21 +1738,21 @@
     "body": "#anime"
   },
   {
-    "title": "Kokoro Connect Michi Random",
-    "type": "anime",
-    "rating": "3.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16001-XLc5ZdWeM3fp.png",
-    "eps": "4",
-    "total episodes": "4",
-    "body": "#anime"
-  },
-  {
     "title": "Kokoro Connect",
     "type": "anime",
     "rating": "4",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11887-ypZTwcRqopiL.jpg",
     "eps": "13",
     "total episodes": "13",
+    "body": "#anime"
+  },
+  {
+    "title": "Kokoro Connect Michi Random",
+    "type": "anime",
+    "rating": "3.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16001-XLc5ZdWeM3fp.png",
+    "eps": "4",
+    "total episodes": "4",
     "body": "#anime"
   },
   {
@@ -1758,19 +1765,19 @@
     "body": "#anime"
   },
   {
-    "title": "Kono Subarashii Sekai ni Shukufuku wo! 2",
+    "title": "Kono Subarashii Sekai ni Shukufuku wo!",
     "type": "anime",
-    "rating": "4",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21699-Fkbnkl9ZC6fW.png",
+    "rating": "5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21202-qQoJeKz76vRT.png",
     "eps": "1",
     "total episodes": "1",
     "body": "#anime"
   },
   {
-    "title": "Kono Subarashii Sekai ni Shukufuku wo!",
+    "title": "Kono Subarashii Sekai ni Shukufuku wo! 2",
     "type": "anime",
-    "rating": "5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21202-qQoJeKz76vRT.png",
+    "rating": "4",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21699-Fkbnkl9ZC6fW.png",
     "eps": "1",
     "total episodes": "1",
     "body": "#anime"
@@ -1813,6 +1820,16 @@
     "body": "#anime"
   },
   {
+    "title": "Kyoukai no Kanata",
+    "type": "anime",
+    "rating": "4.5",
+    "completed": "2 18- 4-27",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18153-oDqA9zQzQPOq.png",
+    "eps": "12",
+    "total episodes": "12",
+    "body": "#anime"
+  },
+  {
     "title": "Kyoukai no Kanata #  Shinonome",
     "type": "anime",
     "rating": "4",
@@ -1849,16 +1866,6 @@
     "body": "#anime"
   },
   {
-    "title": "Kyoukai no Kanata",
-    "type": "anime",
-    "rating": "4.5",
-    "completed": "2 18- 4-27",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx18153-oDqA9zQzQPOq.png",
-    "eps": "12",
-    "total episodes": "12",
-    "body": "#anime"
-  },
-  {
     "title": "La La Land",
     "type": "movie",
     "rating": "5.0",
@@ -1876,14 +1883,14 @@
     "released": "2001"
   },
   {
-    "title": "Left 4 Dead 2",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y2f.jpg"
-  },
-  {
     "title": "Left 4 Dead",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1qrm.jpg"
+  },
+  {
+    "title": "Left 4 Dead 2",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1y2f.jpg"
   },
   {
     "title": "LEGEND OF ZELDA Majora's Mask",
@@ -2147,16 +2154,16 @@
     "cover_link": "https://a.ltrbxd.com/resized/sm/upload/uo/r7/1v/1j/wynnf6LT4ueuCuREPRMtHGQIk5T-0-230-0-345-crop.jpg?v=b0c8031954"
   },
   {
-    "title": "New Super Mario Bros Wii",
-    "type": "game",
-    "rating": "3.5",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21tj.jpg"
-  },
-  {
     "title": "New Super Mario Bros",
     "type": "game",
     "rating": "4",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21rm.jpg"
+  },
+  {
+    "title": "New Super Mario Bros Wii",
+    "type": "game",
+    "rating": "3.5",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big/co21tj.jpg"
   },
   {
     "title": "New York, I Love You",
@@ -2232,6 +2239,14 @@
     "started": "06-02-2023",
     "completed": "06-02-2023",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/3/8/3/6/0/38360-noroi-the-curse-0-230-0-345-crop.jpg?v=de264a9267"
+  },
+  {
+    "title": "Obsession",
+    "type": "movie",
+    "rating": "5.0",
+    "started": "03-08-2026",
+    "completed": "03-08-2026",
+    "cover_link": "https://upload.wikimedia.org/wikipedia/en/0/05/Obsession_theatrical_poster.jpeg"
   },
   {
     "title": "Ocean Waves",
@@ -2311,14 +2326,14 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/5/2/3/3/4/3/523343-other-side-of-the-box-0-230-0-345-crop.jpg?v=775e3a7f1f"
   },
   {
-    "title": "Overwatch 2",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co885f.jpg"
-  },
-  {
     "title": "Overwatch",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rcb.jpg"
+  },
+  {
+    "title": "Overwatch 2",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co885f.jpg"
   },
   {
     "title": "Oyasumi Punpun",
@@ -2434,16 +2449,6 @@
     "body": "#anime"
   },
   {
-    "title": "Pokemon Go",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9gmb.jpg"
-  },
-  {
-    "title": "Pokemon Ultra Sun",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1zjs.jpg"
-  },
-  {
     "title": "PokÃ©mon Generations",
     "type": "anime",
     "rating": "4.5",
@@ -2477,6 +2482,11 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5pi4.jpg"
   },
   {
+    "title": "Pokemon Go",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9gmb.jpg"
+  },
+  {
     "title": "Pokémon Gold",
     "type": "game",
     "rating": "3",
@@ -2499,6 +2509,11 @@
     "type": "game",
     "rating": "5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5pi4.jpg"
+  },
+  {
+    "title": "Pokemon Ultra Sun",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1zjs.jpg"
   },
   {
     "title": "Pokémon White 2",
@@ -2528,15 +2543,15 @@
     "body": "#anime"
   },
   {
+    "title": "Portal",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coay61.jpg"
+  },
+  {
     "title": "Portal 2",
     "type": "game",
     "rating": "5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co1rs4.jpg"
-  },
-  {
-    "title": "Portal",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coay61.jpg"
   },
   {
     "title": "Portrait of a Lady on Fire",
@@ -2614,21 +2629,21 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/4/7/6/0/8/47608-requiem-0-230-0-345-crop.jpg?v=a6c5efeb8e"
   },
   {
-    "title": "ReZero kara Hajimeru Isekai Seikatsu 2nd Season",
-    "type": "anime",
-    "rating": "4",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108632-lQWnmw7XaNOK.jpg",
-    "eps": "13",
-    "total episodes": "13",
-    "body": "#anime"
-  },
-  {
     "title": "ReZero kara Hajimeru Isekai Seikatsu",
     "type": "anime",
     "rating": "4.5",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21355-wRVUrGxpvIQQ.jpg",
     "eps": "25",
     "total episodes": "25",
+    "body": "#anime"
+  },
+  {
+    "title": "ReZero kara Hajimeru Isekai Seikatsu 2nd Season",
+    "type": "anime",
+    "rating": "4",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108632-lQWnmw7XaNOK.jpg",
+    "eps": "13",
+    "total episodes": "13",
     "body": "#anime"
   },
   {
@@ -2666,13 +2681,12 @@
     "cover_link": "https://m.media-amazon.com/images/M/MV5BMTZhOGQxM2ItNGQyYy00YzE5LWI5MjMtNmMzNGQzNDE1OTUzXkEyXkFqcGc@._V1_.jpg"
   },
   {
-    "title": "Saenai Heroine no Sodatekata Fine",
+    "title": "Saenai Heroine no Sodatekata",
     "type": "anime",
-    "started": "2 22- 7-29",
-    "completed": "2 22- 7-29",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100675-Ut2Qyi9gYOKT.png",
-    "eps": "1",
-    "total episodes": "1",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20657-pMZBj6K6mLhi.jpg",
+    "eps": "12",
+    "total episodes": "13",
     "body": "#anime"
   },
   {
@@ -2685,19 +2699,11 @@
     "body": "#anime"
   },
   {
-    "title": "Saenai Heroine no Sodatekata",
+    "title": "Saenai Heroine no Sodatekata Fine",
     "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx20657-pMZBj6K6mLhi.jpg",
-    "eps": "12",
-    "total episodes": "13",
-    "body": "#anime"
-  },
-  {
-    "title": "Sakamoto desu ga Sakamoto Deshita",
-    "type": "anime",
-    "rating": "3.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21862-bl3H26pdq3el.jpg",
+    "started": "2 22- 7-29",
+    "completed": "2 22- 7-29",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx100675-Ut2Qyi9gYOKT.png",
     "eps": "1",
     "total episodes": "1",
     "body": "#anime"
@@ -2709,6 +2715,15 @@
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21595-vQ658r2Roe1g.jpg",
     "eps": "12",
     "total episodes": "12",
+    "body": "#anime"
+  },
+  {
+    "title": "Sakamoto desu ga Sakamoto Deshita",
+    "type": "anime",
+    "rating": "3.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21862-bl3H26pdq3el.jpg",
+    "eps": "1",
+    "total episodes": "1",
     "body": "#anime"
   },
   {
@@ -2818,21 +2833,21 @@
     "body": "#anime"
   },
   {
-    "title": "Shigatsu wa Kimi no Uso MOMENTS",
-    "type": "anime",
-    "rating": "4",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/21039-X68Dgfa7VG2v.jpg",
-    "eps": "1",
-    "total episodes": "1",
-    "body": "#anime"
-  },
-  {
     "title": "Shigatsu wa Kimi no Uso",
     "type": "anime",
     "rating": "5",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20665-TLgkL8T8IRFd.png",
     "eps": "22",
     "total episodes": "22",
+    "body": "#anime"
+  },
+  {
+    "title": "Shigatsu wa Kimi no Uso MOMENTS",
+    "type": "anime",
+    "rating": "4",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/21039-X68Dgfa7VG2v.jpg",
+    "eps": "1",
+    "total episodes": "1",
     "body": "#anime"
   },
   {
@@ -2851,6 +2866,15 @@
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx30-AI1zr74Dh4ye.jpg",
     "eps": "2",
     "total episodes": "26",
+    "body": "#anime"
+  },
+  {
+    "title": "Shingeki no Kyojin",
+    "type": "manga",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
+    "eps": "127",
+    "total episodes": "141",
     "body": "#anime"
   },
   {
@@ -2883,6 +2907,17 @@
     "body": "#anime"
   },
   {
+    "title": "Shingeki no Kyojin Season 3",
+    "type": "anime",
+    "rating": "5",
+    "started": "2 19- 5-12",
+    "completed": "2 19- 5-12",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99147-AiPDD8cwlCfi.jpg",
+    "eps": "2",
+    "total episodes": "12",
+    "body": "#anime"
+  },
+  {
     "title": "Shingeki no Kyojin Season 3 Part 2",
     "type": "anime",
     "rating": "5",
@@ -2893,14 +2928,12 @@
     "body": "#anime"
   },
   {
-    "title": "Shingeki no Kyojin Season 3",
+    "title": "Shingeki no Kyojin The Final Season",
     "type": "anime",
     "rating": "5",
-    "started": "2 19- 5-12",
-    "completed": "2 19- 5-12",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx99147-AiPDD8cwlCfi.jpg",
-    "eps": "2",
-    "total episodes": "12",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx110277-sKUNXAsWMNFw.jpg",
+    "eps": "16",
+    "total episodes": "16",
     "body": "#anime"
   },
   {
@@ -2921,24 +2954,6 @@
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx131681-5ooUqvqNtee1.jpg",
     "eps": "12",
     "total episodes": "12",
-    "body": "#anime"
-  },
-  {
-    "title": "Shingeki no Kyojin The Final Season",
-    "type": "anime",
-    "rating": "5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx110277-sKUNXAsWMNFw.jpg",
-    "eps": "16",
-    "total episodes": "16",
-    "body": "#anime"
-  },
-  {
-    "title": "Shingeki no Kyojin",
-    "type": "manga",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx16498-buvcRTBx4NSm.jpg",
-    "eps": "127",
-    "total episodes": "141",
     "body": "#anime"
   },
   {
@@ -2966,16 +2981,21 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4h5s.jpg"
   },
   {
-    "title": "Silent Hill 2 Remake",
+    "title": "Silent Hill",
     "type": "game",
-    "rating": "4",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coavaf.jpg"
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vye.jpg"
   },
   {
     "title": "Silent Hill 2",
     "type": "game",
     "rating": "5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vyg.jpg"
+  },
+  {
+    "title": "Silent Hill 2 Remake",
+    "type": "game",
+    "rating": "4",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coavaf.jpg"
   },
   {
     "title": "Silent Hill 3",
@@ -2991,11 +3011,6 @@
     "title": "Silent Hill f",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co9wy4.jpg"
-  },
-  {
-    "title": "Silent Hill",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2vye.jpg"
   },
   {
     "title": "SiNiSistar",
@@ -3072,6 +3087,14 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob1g4.jpg"
   },
   {
+    "title": "Steins;Gate",
+    "type": "movie",
+    "rating": "5",
+    "started": "02-08-2025",
+    "completed": "02-08-2025",
+    "cover_link": "https://m.media-amazon.com/images/M/MV5BZjI1YjZiMDUtZTI3MC00YTA5LWIzMmMtZmQ0NTZiYWM4NTYwXkEyXkFqcGc@._V1_.jpg"
+  },
+  {
     "title": "Steins;Gate   Kesshou Takei no Valentine - Bittersweet Day",
     "type": "anime",
     "rating": "2.5",
@@ -3114,18 +3137,16 @@
     "body": "#anime"
   },
   {
-    "title": "Steins;Gate",
-    "type": "movie",
-    "rating": "5",
-    "started": "02-08-2025",
-    "completed": "02-08-2025",
-    "cover_link": "https://m.media-amazon.com/images/M/MV5BZjI1YjZiMDUtZTI3MC00YTA5LWIzMmMtZmQ0NTZiYWM4NTYwXkEyXkFqcGc@._V1_.jpg"
-  },
-  {
     "title": "Super Mario 64",
     "type": "game",
     "rating": "5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co721v.jpg"
+  },
+  {
+    "title": "Super Mario Bros",
+    "type": "game",
+    "rating": "5",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5k7b.jpg"
   },
   {
     "title": "Super Mario Bros 2",
@@ -3140,28 +3161,22 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7ozx.jpg"
   },
   {
-    "title": "Super Mario Bros",
-    "type": "game",
-    "rating": "5",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5k7b.jpg"
-  },
-  {
     "title": "Super Mario Galaxy 2",
     "type": "game",
     "rating": "5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co21tl.jpg"
   },
   {
-    "title": "Super Mario World 2 Yoshi's Island",
-    "type": "game",
-    "rating": "3.5",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2kn9.jpg"
-  },
-  {
     "title": "Super Mario World",
     "type": "game",
     "rating": "3.5",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co8lo8.jpg"
+  },
+  {
+    "title": "Super Mario World 2 Yoshi's Island",
+    "type": "game",
+    "rating": "3.5",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2kn9.jpg"
   },
   {
     "title": "Super Smash Flash",
@@ -3190,12 +3205,21 @@
     "cover_link": "https://theposterdepot.com/cdn/shop/files/superman0708202501_580x.jpg?v=1756338614"
   },
   {
-    "title": "Sword Art Online Alicization - War of Underworld Part 2",
+    "title": "Sword Art Online",
     "type": "anime",
-    "completed": "2 22- 7-31",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114308-8UBiS7U9buzu.jpg",
-    "eps": "11",
-    "total episodes": "11",
+    "rating": "3",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg",
+    "eps": "25",
+    "total episodes": "25",
+    "body": "#anime"
+  },
+  {
+    "title": "Sword Art Online Alicization",
+    "type": "anime",
+    "rating": "4",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100182-KctPmCJ2smHQ.jpg",
+    "eps": "24",
+    "total episodes": "24",
     "body": "#anime"
   },
   {
@@ -3208,12 +3232,12 @@
     "body": "#anime"
   },
   {
-    "title": "Sword Art Online Alicization",
+    "title": "Sword Art Online Alicization - War of Underworld Part 2",
     "type": "anime",
-    "rating": "4",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100182-KctPmCJ2smHQ.jpg",
-    "eps": "24",
-    "total episodes": "24",
+    "completed": "2 22- 7-31",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx114308-8UBiS7U9buzu.jpg",
+    "eps": "11",
+    "total episodes": "11",
     "body": "#anime"
   },
   {
@@ -3245,15 +3269,6 @@
     "body": "#anime"
   },
   {
-    "title": "Sword Art Online",
-    "type": "anime",
-    "rating": "3",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11757-SxYDUzdr9rh2.jpg",
-    "eps": "25",
-    "total episodes": "25",
-    "body": "#anime"
-  },
-  {
     "title": "Taisei Kensetsu Shin Doha Kokusai Kuukou",
     "type": "anime",
     "rating": "3.5",
@@ -3279,6 +3294,13 @@
     "eps": "12",
     "total episodes": "12",
     "body": "#anime"
+  },
+  {
+    "title": "TÃR",
+    "type": "movie",
+    "started": "29-01-2025",
+    "completed": "29-01-2025",
+    "cover_link": "https://upload.wikimedia.org/wikipedia/en/1/19/T%C3%A1r_poster.jpg"
   },
   {
     "title": "Tenki no Ko",
@@ -3312,20 +3334,20 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/6/4/9/1/8/8/649188-tetris-0-230-0-345-crop.jpg?v=e337f04260"
   },
   {
-    "title": "The Amazing Spider-Man 2",
-    "type": "movie",
-    "rating": "3.0",
-    "started": "11-11-2024",
-    "completed": "11-11-2024",
-    "cover_link": "https://a.ltrbxd.com/resized/sm/upload/fs/xh/ms/hx/9HFdUfEuvbsaBfroPZNeDiA9W9-0-230-0-345-crop.jpg?v=4bb266c754"
-  },
-  {
     "title": "The Amazing Spider-Man",
     "type": "movie",
     "rating": "4.0",
     "started": "11-11-2024",
     "completed": "11-11-2024",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/5/0/6/7/7/50677-the-amazing-spider-man-0-230-0-345-crop.jpg?v=2e109aabed"
+  },
+  {
+    "title": "The Amazing Spider-Man 2",
+    "type": "movie",
+    "rating": "3.0",
+    "started": "11-11-2024",
+    "completed": "11-11-2024",
+    "cover_link": "https://a.ltrbxd.com/resized/sm/upload/fs/xh/ms/hx/9HFdUfEuvbsaBfroPZNeDiA9W9-0-230-0-345-crop.jpg?v=4bb266c754"
   },
   {
     "title": "The Autopsy of Jane Doe",
@@ -3352,6 +3374,16 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/5/0/1/5/9/50159-the-blair-witch-project-0-230-0-345-crop.jpg?v=05594b24b0"
   },
   {
+    "title": "The Boondocks",
+    "type": "anime",
+    "started": "21-11-2026",
+    "completed": "28-11-2026",
+    "cover_link": "https://static.tvmaze.com/uploads/images/original_untouched/6/16045.jpg",
+    "released": "2005",
+    "eps": "55",
+    "total episodes": "55"
+  },
+  {
     "title": "The Boy and the Heron",
     "type": "movie",
     "rating": "4.5",
@@ -3368,20 +3400,20 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/2/2/8/7/6/22876-the-classic-0-230-0-345-crop.jpg?v=15b4e7507c"
   },
   {
-    "title": "The Dark Knight Rises",
-    "type": "movie",
-    "rating": "4.0",
-    "started": "13-08-2023",
-    "completed": "13-08-2023",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/6/5/5/0/16550-the-dark-knight-rises-0-230-0-345-crop.jpg?v=a7db2d4314"
-  },
-  {
     "title": "The Dark Knight",
     "type": "movie",
     "rating": "5.0",
     "started": "13-08-2023",
     "completed": "13-08-2023",
     "cover_link": "https://a.ltrbxd.com/resized/sm/upload/78/y5/zg/ej/oefdD26aey8GPdx7Rm45PNncJdU-0-230-0-345-crop.jpg?v=2d0ce4be25"
+  },
+  {
+    "title": "The Dark Knight Rises",
+    "type": "movie",
+    "rating": "4.0",
+    "started": "13-08-2023",
+    "completed": "13-08-2023",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/6/5/5/0/16550-the-dark-knight-rises-0-230-0-345-crop.jpg?v=a7db2d4314"
   },
   {
     "title": "The Devil's Doorway",
@@ -3442,17 +3474,17 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/2/8/1/7/6/128176-the-kirishima-thing-0-230-0-345-crop.jpg?v=a387a70129"
   },
   {
-    "title": "The LEGO Movie Game",
-    "type": "game",
-    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4kpj.jpg"
-  },
-  {
     "title": "The Lego Movie",
     "type": "movie",
     "rating": "3.0",
     "started": "26-06-2022",
     "completed": "26-06-2022",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/0/5/1/8/8/105188-the-lego-movie-0-230-0-345-crop.jpg?v=42c7d44e66"
+  },
+  {
+    "title": "The LEGO Movie Game",
+    "type": "game",
+    "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4kpj.jpg"
   },
   {
     "title": "The Man Who Knew Infinity",
@@ -3501,6 +3533,14 @@
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/2/6/1/5/5/26155-the-poughkeepsie-tapes-0-230-0-345-crop.jpg?v=e3fa2abfb2"
   },
   {
+    "title": "The Purge",
+    "type": "movie",
+    "rating": "2.0",
+    "started": "31-05-2022",
+    "completed": "31-05-2022",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/1/8/1/1/0/118110-the-purge-0-230-0-345-crop.jpg?v=d4bfb65809"
+  },
+  {
     "title": "The Purge Anarchy",
     "type": "movie",
     "rating": "3.0",
@@ -3515,14 +3555,6 @@
     "started": "31-05-2022",
     "completed": "31-05-2022",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/2/4/3/7/4/5/243745-the-purge-election-year-0-230-0-345-crop.jpg?v=c8fb4ceb3d"
-  },
-  {
-    "title": "The Purge",
-    "type": "movie",
-    "rating": "2.0",
-    "started": "31-05-2022",
-    "completed": "31-05-2022",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/1/8/1/1/0/118110-the-purge-0-230-0-345-crop.jpg?v=d4bfb65809"
   },
   {
     "title": "The Road",
@@ -3633,13 +3665,12 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co2xo0.jpg"
   },
   {
-    "title": "Tokyo Ghoul re",
-    "type": "manga",
-    "rating": "5",
-    "started": "2026-02-15",
-    "completed": "2026-02-15",
-    "cover_link": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKbPI1OUmU3gdeCI54kAOBJuKpxZ65gkcs6MBN7t96VQ&s",
-    "last read/watched": "179"
+    "title": "Tokyo Ghoul",
+    "type": "movie",
+    "rating": "3.5",
+    "started": "02-08-2025",
+    "completed": "02-08-2025",
+    "cover_link": "https://a.ltrbxd.com/resized/film-poster/3/6/7/0/3/7/367037-tokyo-ghoul-0-230-0-345-crop.jpg?v=becef9ec94"
   },
   {
     "title": "Tokyo Ghoul âA",
@@ -3651,21 +3682,13 @@
     "body": "#anime"
   },
   {
-    "title": "Tokyo Ghoul",
-    "type": "movie",
-    "rating": "3.5",
-    "started": "02-08-2025",
-    "completed": "02-08-2025",
-    "cover_link": "https://a.ltrbxd.com/resized/film-poster/3/6/7/0/3/7/367037-tokyo-ghoul-0-230-0-345-crop.jpg?v=becef9ec94"
-  },
-  {
-    "title": "Tokyo Ghoulre 2",
-    "type": "anime",
-    "rating": "2.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx102351-yD3Ty9YZFMsf.jpg",
-    "eps": "12",
-    "total episodes": "12",
-    "body": "#anime"
+    "title": "Tokyo Ghoul re",
+    "type": "manga",
+    "rating": "5",
+    "started": "2026-02-15",
+    "completed": "2026-02-15",
+    "cover_link": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKbPI1OUmU3gdeCI54kAOBJuKpxZ65gkcs6MBN7t96VQ&s",
+    "last read/watched": "179"
   },
   {
     "title": "Tokyo Ghoulre",
@@ -3674,6 +3697,15 @@
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/nx100240-vJNaKd5HwPJ2.jpg",
     "eps": "181",
     "total episodes": "181",
+    "body": "#anime"
+  },
+  {
+    "title": "Tokyo Ghoulre 2",
+    "type": "anime",
+    "rating": "2.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx102351-yD3Ty9YZFMsf.jpg",
+    "eps": "12",
+    "total episodes": "12",
     "body": "#anime"
   },
   {
@@ -3744,13 +3776,6 @@
     "started": "27-08-2024",
     "completed": "27-08-2024",
     "cover_link": "https://a.ltrbxd.com/resized/film-poster/1/4/9/6/6/6/149666-tuhog-0-230-0-345-crop.jpg?v=93fae834b1"
-  },
-  {
-    "title": "TÃR",
-    "type": "movie",
-    "started": "29-01-2025",
-    "completed": "29-01-2025",
-    "cover_link": "https://upload.wikimedia.org/wikipedia/en/1/19/T%C3%A1r_poster.jpg"
   },
   {
     "title": "Uchiage Hanabi, Shita kara Miru ka Yoko kara Miru ka",
@@ -3882,6 +3907,15 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coarwn.jpg"
   },
   {
+    "title": "Yahari Ore no Seishun Love Come wa Machigatteiru.",
+    "type": "anime",
+    "rating": "4.5",
+    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14813-3mNvcKNEQcDs.jpg",
+    "eps": "13",
+    "total episodes": "13",
+    "body": "#anime"
+  },
+  {
     "title": "Yahari Ore no Seishun Love Come wa Machigatteiru. Kan",
     "type": "anime",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx108489-yGmYCE6dhFta.png",
@@ -3894,15 +3928,6 @@
     "type": "anime",
     "rating": "4.5",
     "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20698-YZIYor2zW3Ta.png",
-    "eps": "13",
-    "total episodes": "13",
-    "body": "#anime"
-  },
-  {
-    "title": "Yahari Ore no Seishun Love Come wa Machigatteiru.",
-    "type": "anime",
-    "rating": "4.5",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14813-3mNvcKNEQcDs.jpg",
     "eps": "13",
     "total episodes": "13",
     "body": "#anime"
@@ -3989,21 +4014,6 @@
     "body": "#anime"
   },
   {
-    "title": "[Oshi no Ko]",
-    "type": "manga",
-    "cover_link": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx150672-WqmmwZ4nMzAy.png",
-    "total episodes": "168",
-    "body": "#anime"
-  },
-  {
-    "title": "[REC]",
-    "type": "movie",
-    "rating": "2.5",
-    "started": "04-07-2023",
-    "completed": "04-07-2023",
-    "cover_link": "https://a.ltrbxd.com/resized/sm/upload/wc/8v/37/hl/cOW5Oc3vnjD2QgK68BUvm6GGLZ4-0-230-0-345-crop.jpg?v=afc2876405"
-  },
-  {
     "title": "犬ヶ島",
     "type": "movie",
     "started": "21-08-2026",
@@ -4012,4 +4022,3 @@
     "director": "Wes Anderson"
   }
 ]
-
