@@ -1,17 +1,89 @@
 "use client";
 
-import { useState } from "react";
-import { Plus } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Plus, Volume2, VolumeX } from "lucide-react";
 import { optimized } from "../ProjectImageFrame";
 import { devProjects, type DevProject } from "../data";
 import { Lightbox, type LightboxState } from "../Lightbox";
 import { ExternalButton, focusRing } from "../ui";
+
+const frame =
+  "max-h-full max-w-full rounded-lg bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.35)] ring-1 ring-zinc-900/10 transition-[opacity,transform] duration-300 ease-out group-hover:-translate-y-1 dark:ring-white/10";
+
+/** Muted loop while on screen (never autoplays under reduced motion); the sound button plays it with audio. */
+function Trailer({ project, panel, onOpen }: { project: DevProject; panel: string; onOpen: () => void }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+  const started = useRef(false);
+  const trailer = project.trailer!;
+  const count = project.gallery?.length ?? 0;
+
+  useEffect(() => {
+    const el = video.current;
+    if (!el) return;
+    started.current = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && started.current) el.play().catch(() => {});
+      else el.pause();
+    }, { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const toggleSound = () => {
+    const el = video.current;
+    if (!el) return;
+    el.muted = !muted;
+    setMuted(!muted);
+    if (muted) {
+      started.current = true;
+      el.play().catch(() => {});
+    }
+  };
+
+  return (
+    <div className={`group ${panel}`}>
+      <video
+        ref={video}
+        src={trailer.src}
+        poster={trailer.poster}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={`${project.title} trailer`}
+        className={frame}
+      />
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Open screenshots of ${project.title}`}
+        className={`absolute inset-0 cursor-zoom-in rounded-2xl ${focusRing}`}
+      />
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={muted ? "Play trailer with sound" : "Mute trailer"}
+        className={`absolute bottom-3 left-3 grid size-8 cursor-pointer place-items-center rounded-md bg-zinc-950/70 text-white transition-colors duration-150 hover:bg-zinc-950/90 ${focusRing}`}
+      >
+        {muted ? <VolumeX className="size-4" strokeWidth={1.5} /> : <Volume2 className="size-4" strokeWidth={1.5} />}
+      </button>
+      {count > 0 && (
+        <span className="pointer-events-none absolute bottom-3 right-3 rounded-md bg-zinc-950/70 px-2 py-1 font-mono text-[11px] text-white tabular-nums opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+          {count} images
+        </span>
+      )}
+    </div>
+  );
+}
 
 function Shot({ project, featured, onOpen }: { project: DevProject; featured: boolean; onOpen: () => void }) {
   const [loaded, setLoaded] = useState(false);
   const panel = `relative flex items-center justify-center overflow-hidden rounded-2xl bg-zinc-100 ring-1 ring-inset ring-zinc-900/5 dark:bg-zinc-900 dark:ring-white/5 ${
     featured ? "aspect-[16/9] p-8 sm:p-12" : "aspect-[4/3] p-6 sm:p-8"
   }`;
+
+  if (project.trailer) return <Trailer project={project} panel={panel} onOpen={onOpen} />;
 
   if (project.youtubeId) {
     return (
@@ -48,9 +120,7 @@ function Shot({ project, featured, onOpen }: { project: DevProject; featured: bo
         ref={(img) => {
           if (img?.complete && img.naturalWidth) setLoaded(true);
         }}
-        className={`max-h-full max-w-full rounded-lg bg-white shadow-[0_1px_2px_rgba(0,0,0,0.08),0_16px_40px_-16px_rgba(0,0,0,0.35)] ring-1 ring-zinc-900/10 transition-[opacity,transform] duration-300 ease-out group-hover:-translate-y-1 dark:ring-white/10 ${
-          loaded ? "opacity-100" : "opacity-0"
-        }`}
+        className={`${frame} ${loaded ? "opacity-100" : "opacity-0"}`}
       />
       {count > 1 && (
         <span className="absolute bottom-3 right-3 rounded-md bg-zinc-950/70 px-2 py-1 font-mono text-[11px] text-white tabular-nums opacity-0 transition-opacity duration-150 group-hover:opacity-100">

@@ -156,16 +156,16 @@
     1080
   ],
   "/images/godle-preview-1.png": [
-    1280,
-    960
+    2560,
+    1920
   ],
   "/images/godle-preview-2.png": [
-    1280,
-    960
+    2560,
+    1920
   ],
   "/images/godle-preview-3.png": [
-    1280,
-    960
+    2560,
+    1920
   ],
   "/images/phi-timeline.jpg": [
     1600,
@@ -246,5 +246,17 @@
   "/narra/narra-workspace.png": [
     2560,
     1600
+  ],
+  "/images/godle-preview-4.png": [
+    2560,
+    1920
+  ],
+  "/images/godle-preview-5.png": [
+    2560,
+    1920
+  ],
+  "/images/godle-trailer-poster.jpg": [
+    1920,
+    1080
   ]
 }

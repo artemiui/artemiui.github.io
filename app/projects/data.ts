@@ -28,6 +28,8 @@ export interface DevProject {
   liveUrl?: string;
   sourceUrl?: string;
   videoUrl?: string;
+  /** Muted looping video shown in the card's preview panel in place of the first screenshot. */
+  trailer?: { src: string; poster: string };
 }
 
 export const featuredVideo = {
@@ -366,6 +368,45 @@ export const mediaProjects: MediaProject[] = [
 
 export const devProjects: DevProject[] = [
   {
+    id: "godle",
+    title: "gödle by A. Arcega",
+    summary: "Daily logic puzzle game with a theorem prover",
+    context: "Personal project",
+    stack: ["Svelte", "Node.js", "SQLite", "KaTeX"],
+    description:
+      "gödle is a propositional logic game built on Irving M. Copi's 19 rules of natural deduction: 9 rules of inference, such as Modus Ponens and Hypothetical Syllogism, and 10 rules of replacement, including De Morgan's Laws and Material Implication.\n\nIt has a daily Wordle-style proof across Novice, Adept, and Master tiers, a timed survival mode, a proof sandbox with a breadth-first search theorem prover and shareable puzzles, and guided lessons for each of Copi's rules.",
+    trailer: { src: "/videos/godle-trailer-4k.mp4", poster: "/images/godle-trailer-poster.jpg" },
+    gallery: [
+      {
+        src: "/images/godle-preview-1.png",
+        title: "Landing",
+        description: "A field of logic glyphs over a soft-focus cut of the launch film, with today's problem one click away.",
+      },
+      {
+        src: "/images/godle-preview-2.png",
+        title: "Daily proof",
+        description: "A Master-tier proof in progress. Each line names its rule and the lines it cites, and the editor reads typed notation back as symbols before the line is added.",
+      },
+      {
+        src: "/images/godle-preview-3.png",
+        title: "Sandbox",
+        description: "Write your own premises and conclusion, and the breadth-first prover reports the shortest proof before you start.",
+      },
+      {
+        src: "/images/godle-preview-4.png",
+        title: "Frenzy",
+        description: "One seeded proof against the clock with three hearts. An invalid line costs a heart, and the same seed deals the same problem to everyone.",
+      },
+      {
+        src: "/images/godle-preview-5.png",
+        title: "Rules",
+        description: "Each of Copi's 19 rules is a four-step lesson: see the pattern, watch it work, spot it, then use it.",
+      },
+    ],
+    liveUrl: "https://godle-logic-game.vercel.app",
+    sourceUrl: "https://github.com/artemiui/godle-logic-game",
+  },
+  {
     id: "pjdsc26",
     title: "Philippine Junior Data Science Challenge 2026",
     summary: "Competition website",
@@ -391,34 +432,6 @@ export const devProjects: DevProject[] = [
       },
     ],
     liveUrl: "https://pjdsc26-website.vercel.app",
-  },
-  {
-    id: "godle",
-    title: "gödle",
-    summary: "Daily logic puzzle game with a theorem prover",
-    context: "Personal project",
-    stack: ["Svelte", "Node.js", "SQLite", "KaTeX"],
-    description:
-      "gödle is a propositional logic game built on Irving M. Copi's 19 rules of natural deduction: 9 rules of inference, such as Modus Ponens and Hypothetical Syllogism, and 10 rules of replacement, including De Morgan's Laws and Material Implication.\n\nIt has a daily Wordle-style proof across Novice, Adept, and Master tiers, a timed survival mode, a proof sandbox with a breadth-first search theorem prover and shareable puzzles, and an interactive codex of Copi's rules.",
-    gallery: [
-      {
-        src: "/images/godle-preview-1.png",
-        title: "Landing and mode select",
-        description: "Truth-tree background, mode selector, and daily problem tracker.",
-      },
-      {
-        src: "/images/godle-preview-2.png",
-        title: "Daily proof",
-        description: "Premise chaining, KaTeX rendering, rule justifications, and a step validator.",
-      },
-      {
-        src: "/images/godle-preview-3.png",
-        title: "Sandbox and problem library",
-        description: "Freeform prover with an automated BFS solver, puzzle authoring, and Copi's textbook problem sets.",
-      },
-    ],
-    liveUrl: "https://godle-logic-game.vercel.app",
-    sourceUrl: "https://github.com/artemiui/godle-logic-game",
   },
   {
     id: "narra",
