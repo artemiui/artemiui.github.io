@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Narra",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink Black", "canonical": "#000000", "note": "One-bit palette: no tonal ramp. Intermediate tone exists only as ordered dither (see textures)." },
+      "paper": { "role": "neutral", "displayName": "Paper White", "canonical": "#ffffff", "note": "One-bit palette: no tonal ramp. Intermediate tone exists only as ordered dither (see textures)." }
+    },
+    "textures": [
+      { "name": "dither-50", "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3C/svg%3E\")", "size": "2px 2px", "purpose": "50% checker: 16px shading band at the top and bottom edges of white sections; the dither drop shadow behind floating overlays." },
+      { "name": "dither-sparse", "value": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='white'/%3E%3Crect x='2' y='2' width='1' height='1' fill='white'/%3E%3C/svg%3E\")", "size": "8px 8px", "purpose": "Sparse white-on-black field (one pixel in eight, 2px pixels) for the closing section's ground. Declared in source as --dither-25w." }
+    ],
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The hero's measured number. 112px at <=960px, 80px at <=640px; unit at 0.5em." },
+      "display-number": { "displayName": "Display Number", "purpose": "Benchmark figures, 80-128px scaled by the claim; 56px on phones." },
+      "headline": { "displayName": "Headline", "purpose": "Hero sentence leading into the display number; 32/40 on phones." },
+      "title": { "displayName": "Title", "purpose": "Section titles; 32/40 on phones." },
+      "label-pixel": { "displayName": "Label Pixel", "purpose": "Window title bars, sidebar heading, NARRA wordmark (tracked 0.42em). 8px in small feature windows." },
+      "subhead": { "displayName": "Subhead", "purpose": "Feature, step and install headings, 19-22px." },
+      "body-lead": { "displayName": "Body Lead", "purpose": "Hero pitch (36ch) and section ledes (18px, 56ch)." },
+      "body": { "displayName": "Body", "purpose": "Running text; feature copy capped at 46ch." },
+      "label": { "displayName": "Label", "purpose": "Source lines, captions, provenance tickets, menu details." },
+      "control": { "displayName": "Control", "purpose": "Buttons, nav links (15px), menu items (15px)." },
+      "code": { "displayName": "Code", "purpose": "Inline code, terminal commands, file paths in window mocks." }
+    },
+    "shadows": [
+      { "name": "dither-drop", "value": "::after { inset: 6px -8px -8px 6px; background-image: dither-50; background-size: 2px 2px; z-index: -1 }", "purpose": "The only shadow: a 50% dither block behind floating overlays (the finder). Never blurred, never on buttons or cards." }
+    ],
+    "motion": [
+      { "name": "boot", "value": "clip-path inset(0 0 100% 0) -> inset(0); 640ms steps(16) 120ms both", "purpose": "The hero window draws in row by row once. Removed under prefers-reduced-motion." },
+      { "name": "invert", "value": "none (instant)", "purpose": "All hover, press, open and selected states flip ink and paper with no transition." }
+    ],
+    "breakpoints": [
+      { "name": "stack", "value": "960px" },
+      { "name": "phone", "value": "640px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "White slab on dark grounds (black slab on light); inverts instantly on hover and press.",
+      "html": "<div class=\"ds-ground\"><a class=\"ds-btn\" href=\"#\">Download for Windows</a></div>",
+      "css": ".ds-ground { background: #000; padding: 24px; } .ds-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border: 2px solid #fff; background: #fff; color: #000; font: 600 16px/1 Manrope, system-ui, sans-serif; text-decoration: none; } .ds-btn:hover, .ds-btn:active { background: #000; color: #fff; } .ds-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Transparent with a 2px border and a pixel arrow; fills white on hover and press.",
+      "html": "<div class=\"ds-ground\"><a class=\"ds-ghost\" href=\"#\"><span>View source</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 7 7\" shape-rendering=\"crispEdges\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M2 0h5v5H6V2H5v1H4v1H3v1H2v1H1v1H0V6h1V5h1V4h1V3h1V2h1V1H2z\"/></svg></a></div>",
+      "css": ".ds-ground { background: #000; padding: 24px; } .ds-ghost { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 2px solid #fff; background: transparent; color: #fff; font: 600 16px/1 Manrope, system-ui, sans-serif; text-decoration: none; } .ds-ghost:hover, .ds-ghost:active { background: #fff; color: #000; } .ds-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Top Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Pixel wordmark left, Manrope links right that invert to a white block on hover.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-wordmark\">NARRA</span><nav class=\"ds-nav\"><a href=\"#\">Speed</a><a href=\"#\">Features</a><a href=\"#\">Install</a><a href=\"#\">GitHub</a></nav></header>",
+      "css": ".ds-bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px; background: #000; color: #fff; } .ds-wordmark { font: 400 16px Silkscreen, sans-serif; letter-spacing: 0.42em; } .ds-nav { display: flex; gap: 4px; } .ds-nav a { padding: 8px 12px; color: #fff; font: 600 15px Manrope, system-ui, sans-serif; text-decoration: none; } .ds-nav a:hover { background: #fff; color: #000; } .ds-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Finder",
+      "kind": "input",
+      "refersTo": "list-item-selected",
+      "description": "Framed overlay with a borderless input, a keycap, inverted current row, underlined matches and the dither drop shadow.",
+      "html": "<div class=\"ds-finder\"><label class=\"ds-finder-field\"><span class=\"ds-kbd\">Ctrl O</span><input value=\"lag\" placeholder=\"Find or create a note…\"></label><ul class=\"ds-results\"><li class=\"ds-on\"><span><u><b>Lag</b></u>rangian mechanics</span><small>physics</small></li><li><span>Eigenvalues cheat sheet</span><small>linear-algebra</small></li></ul></div>",
+      "css": ".ds-finder { position: relative; z-index: 0; margin: 8px 16px 16px 8px; border: 2px solid #000; background: #fff; color: #000; font-family: Manrope, system-ui, sans-serif; } .ds-finder::after { content: ''; position: absolute; inset: 6px -8px -8px 6px; z-index: -1; background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1'/%3E%3Crect x='1' y='1' width='1' height='1'/%3E%3C/svg%3E\"); background-size: 2px 2px; image-rendering: pixelated; } .ds-finder > * { position: relative; background: #fff; } .ds-finder-field { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 2px solid #000; } .ds-finder-field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #000; font: 500 15px Manrope, system-ui, sans-serif; } .ds-finder-field input::placeholder { color: #000; opacity: 1; } .ds-kbd { padding: 1px 6px; border: 1px solid currentColor; font: 600 12px/1.4 Manrope, system-ui, sans-serif; } .ds-results { margin: 0; padding: 4px; list-style: none; } .ds-results li { display: flex; justify-content: space-between; gap: 16px; padding: 6px 8px; font: 500 14px Manrope, system-ui, sans-serif; cursor: pointer; } .ds-results li:hover, .ds-results li.ds-on { background: #000; color: #fff; } .ds-results small { font-size: 12px; }"
+    },
+    {
+      "name": "Interface Window",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "Signature one-bit window: striped title bar, close box, inverted current row.",
+      "html": "<div class=\"ds-window\"><div class=\"ds-titlebar\"><i class=\"ds-closebox\"></i><span>physics / Lecture 4</span></div><ul class=\"ds-side\"><li>inbox</li><li>physics</li><li class=\"ds-current\">Lecture 4 — Lagrangian</li><li>thesis</li></ul></div>",
+      "css": ".ds-window { max-width: 360px; border: 2px solid #000; background: #fff; color: #000; font: 400 13.5px/1.6 Manrope, system-ui, sans-serif; } .ds-titlebar { position: relative; display: flex; align-items: center; justify-content: center; height: 32px; border-bottom: 2px solid #000; background: repeating-linear-gradient(to bottom, #000 0 2px, #fff 2px 4px) 0 7px / 100% 16px no-repeat; } .ds-titlebar span { padding: 0 12px; background: #fff; font: 400 16px/16px Silkscreen, sans-serif; } .ds-closebox { position: absolute; left: 10px; top: 7px; width: 16px; height: 16px; box-sizing: border-box; border: 2px solid #000; background: #fff; } .ds-side { margin: 0; padding: 12px 0; list-style: none; } .ds-side li { padding: 4px 12px; } .ds-side li.ds-current { background: #000; color: #fff; }"
+    },
+    {
+      "name": "Benchmark Row",
+      "kind": "custom",
+      "description": "A measured task against its time in bold pixel numerals, closed by a dashed provenance ticket.",
+      "html": "<div class=\"ds-bench\"><dl class=\"ds-row\"><dt>Find a note by name<span>Fuzzy match over every note path</span></dt><dd>2<small>ms</small></dd></dl><p class=\"ds-ticket\">Source: bench_large_workspace, release build</p></div>",
+      "css": ".ds-bench { background: #fff; color: #000; padding: 16px 24px; font-family: Manrope, system-ui, sans-serif; } .ds-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 24px; margin: 0; padding: 24px 0; border-top: 2px solid #000; border-bottom: 1px solid #000; } .ds-row dt { font-size: 20px; font-weight: 600; line-height: 1.3; } .ds-row dt span { display: block; margin-top: 4px; font-size: 15px; font-weight: 500; } .ds-row dd { margin: 0; font: 700 80px/0.9 Silkscreen, sans-serif; font-variant-numeric: tabular-nums; } .ds-row dd small { margin-left: 0.25em; font-size: 0.5em; } .ds-ticket { display: inline-block; margin-top: 24px; padding: 8px 12px; border: 1px dashed #000; font-size: 13px; font-weight: 500; }"
+    },
+    {
+      "name": "Terminal Block",
+      "kind": "custom",
+      "refersTo": "copy-button",
+      "description": "Black command block with a non-selectable prompt and an inverting Copy button.",
+      "html": "<div class=\"ds-terminal\"><pre><span>$ </span>sh scripts/install.sh</pre><button type=\"button\" class=\"ds-copy\">Copy</button></div>",
+      "css": ".ds-terminal { display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 16px 20px; background: #000; color: #fff; } .ds-terminal pre { flex: 1; margin: 0; padding-top: 4px; font: 13.5px ui-monospace, 'Cascadia Mono', Consolas, monospace; white-space: pre-wrap; } .ds-terminal pre span { user-select: none; } .ds-copy { min-width: 76px; height: 32px; padding: 0 10px; border: 1px solid #fff; background: #000; color: #fff; font: 600 13px Manrope, system-ui, sans-serif; cursor: pointer; } .ds-copy:hover, .ds-copy:active { background: #fff; color: #000; } .ds-copy:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The One-Bit Desktop",
+    "overview": "Narra is drawn the way its Seed icon is drawn: in pure black and pure white, on whole pixels. The page behaves like an early one-bit desktop. Interface windows carry striped title bars and close boxes, selection is shown by inverting a row, and every grey the eye reads is an ordered dither of black and white dots, never a mixed tone. Display lettering is pixel type on an 8px grid; everything people read for meaning is set in Manrope.\n\nThe system is built around evidence. The largest type on any surface is a measured number, set in bold pixel numerals, scaled by how impressive the measurement is. Sections alternate black and white grounds to mark territory, and a 50% dither band shades the edge where white meets black. Density is calm: generous section padding (112px), a 1180px column, and hard rules (1px and 2px) doing the structural work that cards and shadows would do elsewhere.\n\nMotion is nearly absent by design. Controls change state instantly by inverting; the one animated moment is the hero window drawing itself in, row by row, in sixteen discrete steps.",
+    "keyCharacteristics": [
+      "Two colors only: ink black and paper white. Greys exist only as ordered dither.",
+      "Silkscreen pixel type for display, wordmark and window chrome, always at multiples of 8px.",
+      "Manrope for all reading text and all controls.",
+      "Square corners and hard 1px or 2px rules everywhere; the Seed's rounded tile is the single exception.",
+      "Controls invert on hover and press, with no transition.",
+      "Interface depictions are one-bit windows with striped title bars, never screenshots in a glossy frame."
+    ],
+    "rules": [
+      { "name": "The One-Bit Rule", "body": "Every pixel is `ink` or `paper`. A grey, a tint, an opacity below 1 on a color, or an antialiased gradient is a defect. To shade, dither.", "section": "colors" },
+      { "name": "The Territory Rule", "body": "Sections alternate full-bleed black and white grounds; the change of ground is the section divider. White sections are edged with the 50% dither band.", "section": "colors" },
+      { "name": "The Eight-Pixel Rule", "body": "Silkscreen sizes and line-heights are whole multiples of 8px (8, 16, 32, 40, 48, 56, 80, 96, 112, 128, 136, 144). Any other size blurs the pixel grid.", "section": "typography" },
+      { "name": "The Evidence Is Largest Rule", "body": "The biggest type on a surface is a measured number with its unit, never a slogan.", "section": "typography" },
+      { "name": "The Pixel Display, Sans Reading Rule", "body": "Silkscreen never sets a sentence longer than a headline. Paragraphs, controls and labels are Manrope.", "section": "typography" },
+      { "name": "The No Blur Rule", "body": "No `box-shadow` with blur, no `filter: blur`, no backdrop blur, no translucency. If something needs to look lifted, invert its ground or give it the dither drop.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use only `ink` and `paper`; make every grey with the 50% checker or the sparse dither field at whole-pixel scale with `image-rendering: pixelated`.",
+      "Do set Silkscreen at multiples of 8px only, and keep it to display numbers, headlines, titles, the wordmark and window chrome.",
+      "Do show state by inversion: hover, press, open and selected all flip ink and paper, instantly.",
+      "Do make the largest element on a surface a measured number with its unit, sized by the measurement.",
+      "Do draw the product as a one-bit window with a striped title bar and close box, and caption mocks as mocks.",
+      "Do separate with hard rules: 2px for structure, 1px for subordinate rows.",
+      "Do give state changes no transition; the only motion is the stepped window boot, removed under reduced motion."
+    ],
+    "donts": [
+      "Don't use any grey hex value, opacity tint, smooth gradient or blurred shadow. Hard-stop stripes in window title bars are the only gradient syntax allowed, because they render as solid pixel rows.",
+      "Don't round corners on anything except the fixed Seed icon tile.",
+      "Don't set paragraphs, buttons or labels in the pixel face, or set the pixel face at sizes off the 8px grid.",
+      "Don't use color to highlight matches or selection; underline, weight and inversion carry it.",
+      "Don't put a card inside a card: feature illustrations are windows, not nested panels.",
+      "Don't add easing transitions to hovers; one-bit controls flip, they do not fade."
+    ]
+  }
+}

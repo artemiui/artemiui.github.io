@@ -8,6 +8,7 @@ import IdleScreensaver from "@/components/IdleScreensaver";
 import IntroWrapper from "@/components/IntroWrapper";
 import "katex/dist/katex.min.css";
 import GlobalRouteBackground from "@/components/GlobalRouteBackground";
+import RouteShell from "@/components/RouteShell";
 import { siteConfig } from "@/lib/siteConfig";
 import { ThemeProvider } from "@/lib/themeContext";
 
@@ -99,17 +100,25 @@ export default function RootLayout({
       </head>
       <body className="antialiased bg-background text-foreground">
         <ThemeProvider>
-          <GlobalRouteBackground />
-          <IntroWrapper>
-            <div className="min-h-screen flex flex-col">
-              <div className="flex-1 w-full max-w-[768px] mx-auto px-6 py-12">
-                <Header />
-                <main className="mt-6">{children}</main>
-              </div>
-              <Footer />
-            </div>
-            {siteConfig.features.enableScreensaver && <IdleScreensaver />}
-          </IntroWrapper>
+          <RouteShell
+            site={
+              <>
+                <GlobalRouteBackground />
+                <IntroWrapper>
+                  <div className="min-h-screen flex flex-col">
+                    <div className="flex-1 w-full max-w-[768px] mx-auto px-6 py-12">
+                      <Header />
+                      <main className="mt-6">{children}</main>
+                    </div>
+                    <Footer />
+                  </div>
+                  {siteConfig.features.enableScreensaver && <IdleScreensaver />}
+                </IntroWrapper>
+              </>
+            }
+          >
+            {children}
+          </RouteShell>
         </ThemeProvider>
       </body>
     </html>

@@ -238,5 +238,13 @@
   "/images/up-oasd-reel-7.jpg": [
     1080,
     1920
+  ],
+  "/narra/narra-finder.png": [
+    2560,
+    1600
+  ],
+  "/narra/narra-workspace.png": [
+    2560,
+    1600
   ]
 }

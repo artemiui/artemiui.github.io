@@ -423,12 +423,22 @@ export const devProjects: DevProject[] = [
   {
     id: "narra",
     title: "Narra",
-    summary: "Markdown and LaTeX editor for Windows and Linux",
+    summary: "Fast Markdown and LaTeX notes app for Windows and Linux",
     context: "Personal project",
     stack: ["Tauri", "Rust", "TypeScript", "CodeMirror"],
     description:
-      "Narra is a single-file desktop editor. Markdown and KaTeX math render inline as you write, so the document looks finished without a separate preview pane. Ctrl+P opens a command palette of actions and templates, and Ctrl+O searches a dictionary of math symbols by name, category, or LaTeX.\n\nIt runs from the terminal like any other editor: \"narra notes.md\", piped input, or \"narra --wait\" as Git's commit editor. Named files autosave, and the backend watches the file on disk and reloads outside edits, so Narra can sit beside nvim as a live frontend.",
+      "Narra is a keyboard-native notes app for Markdown and LaTeX. Open a folder of plain .md files as a workspace: a sidebar lists the notes, Ctrl+O finds one by name, and notes swap in place with back and forward history. [[Wiki links]] autocomplete, every note lists its backlinks, and renaming a note rewrites the links that point to it. Ctrl+Shift+F searches the text of every note.\n\nA Rust backend owns the index and watches the folder, so queries come back before the next keystroke: on a generated workspace of 5,000 notes, finding a note takes about 2 ms and searching every note under 20 ms. KaTeX math renders inline as you write, pasted images land in an attachments folder, and a URL on its own line becomes a preview card that is fetched once and cached. It still works from the terminal: \"narra ~/notes\", \"narra file.md\", or \"narra --wait\" as Git's commit editor.",
     gallery: [
+      {
+        src: "/narra/narra-finder.png",
+        title: "Finding a note",
+        description: "Ctrl+O matches note names as you type, across every folder in the workspace.",
+      },
+      {
+        src: "/narra/narra-workspace.png",
+        title: "A lecture note",
+        description: "KaTeX equations, links between notes, and the workspace folder in the sidebar.",
+      },
       {
         src: "/images/narra-demo.gif",
         title: "Writing in Narra",
@@ -445,6 +455,7 @@ export const devProjects: DevProject[] = [
         description: "One of the built-in dark themes, alongside custom colors and fonts.",
       },
     ],
+    liveUrl: "/narra",
     sourceUrl: "https://github.com/artemiui/narra",
   },
   {

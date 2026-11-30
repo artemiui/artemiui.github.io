@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Manrope } from "next/font/google";
+import { Manrope, Silkscreen } from "next/font/google";
 import { siteConfig } from "@/lib/siteConfig";
 
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+// Pixel display lettering, on the same whole-pixel logic as the Seed icon.
+const silkscreen = Silkscreen({
+  variable: "--font-pixel",
+  subsets: ["latin"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -33,5 +41,5 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <div className={manrope.variable}>{children}</div>;
+  return <div className={`${manrope.variable} ${silkscreen.variable}`}>{children}</div>;
 }
