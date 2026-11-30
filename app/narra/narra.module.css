@@ -1,0 +1,34 @@
+.page {
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.page ::selection {
+  background: #0b0b0b;
+  color: #fafafa;
+}
+
+:global(.dark) .page ::selection,
+.page .tile ::selection {
+  background: #fafafa;
+  color: #0b0b0b;
+}
+
+/* The seedling grows out of the tile one pixel row at a time: 21 rows, 21 steps. */
+.sprout {
+  animation: sprout 630ms steps(21, end) 160ms both;
+}
+
+@keyframes sprout {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout {
+    animation: none;
+  }
+}
