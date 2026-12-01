@@ -6,6 +6,13 @@ import { Github, Linkedin, Instagram, Mail } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { decodeContact } from "@/lib/contact";
 
+const ASCII_NAME = [
+  "           __            _    ",
+  " ___ _____/ /____ __ _  (_)__ ",
+  "/ _ `/ __/ __/ -_)  ' \\/ / _ \\",
+  "\\_,_/_/  \\__/\\__/_/_/_/_/\\___/",
+].join("\n");
+
 export default function Header() {
   const pathname = usePathname();
 
@@ -33,7 +40,15 @@ export default function Header() {
       </div>
 
       <div>
-        <h1 className="text-2xl font-semibold font-sans text-black dark:text-white break-words leading-tight">artemio</h1>
+        <h1 className="text-black dark:text-white">
+          <span className="sr-only">artemio</span>
+          <pre
+            aria-hidden="true"
+            className="font-mono text-[10px] sm:text-xs leading-[1.15] whitespace-pre overflow-x-auto"
+          >
+            {ASCII_NAME}
+          </pre>
+        </h1>
         <div className="flex items-center gap-1 mt-1 -ml-1">
           <a
             href="https://github.com/artemiui"
