@@ -12,7 +12,7 @@ import { useEffect, useRef } from "react";
 const W = 41; // columns
 const H = 20; // flame and ember rows; the logs sit underneath
 const MAX_HEAT = 24;
-const STEP_MS = 60;
+const STEP_MS = 160; // about 6 simulation steps a second: a slow, calm burn
 const CX = (W - 1) / 2;
 
 const RAMP = " .:-=+*#%@";
@@ -31,7 +31,7 @@ function step(heat: Float32Array, embers: Ember[]) {
   // than MAX_HEAT so the base saturates to the densest characters.
   for (let x = 0; x < W; x++) {
     const d = (x - CX) / (W * 0.17);
-    heat[H * W + x] = MAX_HEAT * 1.35 * Math.exp(-d * d) * (0.6 + Math.random() * 0.4);
+    heat[H * W + x] = MAX_HEAT * 1.35 * Math.exp(-d * d) * (0.75 + Math.random() * 0.25);
   }
   // Each cell averages the cells below it, around a randomly shifted column so
   // the flames form tongues, then cools; cells further from the middle cool faster.
