@@ -94,6 +94,11 @@ export default function RootLayout({
                   document.documentElement.classList.remove('dark');
                 }
               } catch (e) {}
+              try {
+                if (sessionStorage.getItem('artemio-intro-seen') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                  document.documentElement.dataset.intro = 'skip';
+                }
+              } catch (e) {}
             `,
           }}
         />

@@ -39,6 +39,13 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* ASCII intro (components/AsciiIntro.tsx): hidden before first paint on repeat visits
+   and for reduced motion, so its cover never flashes */
+html[data-intro="skip"] .ascii-intro,
+html[data-intro="done"] .ascii-intro {
+  display: none;
+}
+
 /* Prose styles for blog posts */
 .prose {
   max-width: none;
