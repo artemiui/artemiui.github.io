@@ -1,5 +1,10 @@
 "use client";
 import { motion } from "framer-motion";
+import { Github, Linkedin, Instagram, Mail } from "lucide-react";
+import { decodeContact } from "@/lib/contact";
+
+const SOCIAL_LINK =
+  "inline-flex items-center justify-center p-1 rounded-md text-zinc-500 dark:text-zinc-400 hover:text-foreground hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-zinc-400";
 
 type EducationItem = {
   degree: string;
@@ -229,6 +234,49 @@ export default function AboutPage() {
             <p className="text-sm font-sans text-zinc-600 dark:text-zinc-400 leading-relaxed">
               I'm a statistics student from UP Diliman with an interest in working in banking or as an actuary. Academically, I'm interested in analytical philosophy (language), AI philosophy, and xAI. I believe that a healthy intersection of the liberal arts and technical ability goes a long way.
             </p>
+            <div className="flex items-center gap-1 -ml-1">
+              <a
+                href="https://github.com/artemiui"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={SOCIAL_LINK}
+                title="GitHub"
+                aria-label="GitHub Profile"
+              >
+                <Github className="w-5 h-5" strokeWidth={1.5} />
+              </a>
+              <a
+                href="https://linkedin.com/in/artemioarcega"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={SOCIAL_LINK}
+                title="LinkedIn"
+                aria-label="LinkedIn Profile"
+              >
+                <Linkedin className="w-5 h-5" strokeWidth={1.5} />
+              </a>
+              <a
+                href="https://instagram.com/virtualsarili"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={SOCIAL_LINK}
+                title="Instagram"
+                aria-label="Instagram Profile"
+              >
+                <Instagram className="w-5 h-5" strokeWidth={1.5} />
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = "mailto:" + decodeContact();
+                }}
+                className={`${SOCIAL_LINK} cursor-pointer`}
+                title="Email"
+                aria-label="Send an email"
+              >
+                <Mail className="w-5 h-5" strokeWidth={1.5} />
+              </button>
+            </div>
           </div>
         </div>
 
