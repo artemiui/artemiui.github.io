@@ -87,13 +87,16 @@ export default function FeedSection({
   }, [filteredItems, currentPage, itemsPerPage]);
 
   return (
-    <section className={`feed-section overflow-x-hidden ${className}`}>
+    <section className={`feed-section relative ${className}`}>
       <FeedFilter
         activeCategory={activeCategory}
         onCategoryChange={setActiveCategory}
+        topics={availableTags}
+        selectedTopic={selectedTag}
+        onTopicChange={setSelectedTag}
       />
       {(activeCategory === "Papers" || activeCategory === "Research") && availableTags.length > 0 && (
-        <div className="flex items-center gap-2 mb-6 pb-2 -mt-4 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
+        <div className="xl:hidden flex items-center gap-2 mb-6 pb-2 -mt-4 overflow-x-auto sm:overflow-x-visible scrollbar-hide">
           <span className="text-xs font-sans text-zinc-500 dark:text-zinc-400 flex-shrink-0">
             Topic:
           </span>
