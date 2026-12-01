@@ -3515,6 +3515,23 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co4kpj.jpg"
   },
   {
+    "title": "The Man in the High Castle Season 1",
+    "type": "other",
+    "completed": "02-12-2026",
+    "cover_link": "https://static.tvmaze.com/uploads/images/original_untouched/169/423919.jpg",
+    "released": "2015",
+    "eps": "10",
+    "total episodes": "10"
+  },
+  {
+    "title": "The Man in the High Castle Season 2",
+    "type": "other",
+    "started": "02-12-2026",
+    "cover_link": "https://static.tvmaze.com/uploads/images/original_untouched/169/423920.jpg",
+    "released": "2016",
+    "total episodes": "10"
+  },
+  {
     "title": "The Man Who Knew Infinity",
     "type": "other",
     "rating": "4",
