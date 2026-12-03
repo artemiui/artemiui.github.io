@@ -11,6 +11,10 @@ export const siteConfig = {
   title: "artemiui",
   siteName: "artemiui",
   author: "Artemio Arcega",
+  // The bionote under every article (components/AuthorBio.tsx)
+  authorBio:
+    "I study statistics at UP Diliman, after a year in philosophy. I write about the philosophy of language, AI and explainability, and the places where the liberal arts and technical work meet.",
+  authorImage: "/images/alticon.png",
   url: siteUrl,
   description: "a collection of ideas and pixels.",
   ogImage: `${siteUrl}/share/blog.jpg`,

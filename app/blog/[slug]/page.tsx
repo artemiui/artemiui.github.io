@@ -9,6 +9,7 @@ import TableOfContents from "@/components/TableOfContents";
 import AudioPlayer from "@/components/AudioPlayer";
 import InteractiveDiagram from "@/components/InteractiveDiagram";
 import InteractivePost from "@/components/InteractivePost";
+import AuthorBio from "@/components/AuthorBio";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 
@@ -153,6 +154,11 @@ export default async function BlogPost({ params }: Props) {
           src={post.frontmatter.interactive}
           title={post.frontmatter.title}
         />
+        {/* The rendition sits in an iframe narrower than 760px, so its own
+            gutter is 18px and its page already ends on 80px of padding.
+            Match the gutter and pull the note up into that padding; relative keeps
+            its rule painted above the iframe. */}
+        <AuthorBio className="relative -mt-8 mx-[18px]" />
       </article>
     );
   }
@@ -244,6 +250,8 @@ export default async function BlogPost({ params }: Props) {
           }}
         />
       </div>
+
+      <AuthorBio className="mt-14" />
     </article>
   );
 }
