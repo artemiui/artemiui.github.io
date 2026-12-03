@@ -486,6 +486,38 @@ export const devProjects: DevProject[] = [
     sourceUrl: "https://github.com/artemiui/phi",
   },
   {
+    id: "kamatis",
+    title: "kamatis",
+    summary: "Pomodoro timer for the terminal with a heatmap of focus sessions",
+    context: "Personal project",
+    stack: ["Go", "Bubble Tea", "Lip Gloss"],
+    description:
+      "kamatis is a Pomodoro timer for the terminal, laid out like lazygit. The countdown is set in figlet's Slant font, a history panel fills a month or week calendar with finished focus sessions the way GitHub's contribution graph fills with commits, and a today panel counts sessions, minutes, and the current streak. The bottom bar lists the keys for whichever panel has focus.\n\nIt runs the classic 25/5/15 cycle with a long break after every fourth session, and each length is a command-line flag. When a phase ends, it rings the bell, raises a Windows notification, and waits for the space bar before starting the next one. Ten themes, monochrome by default, preview live in the picker, and in Windows Terminal the tab shows the countdown and a progress ring.\n\nIt began as an improvement on the pomodoro_timer example in Jane Street's bonsai_term_examples. bonsai_term needs OxCaml, which doesn't run on Windows, so kamatis is written in Go with Bubble Tea. Kamatis is Tagalog for tomato.",
+    gallery: [
+      {
+        src: "/images/kamatis-preview-1.png",
+        title: "Focus",
+        description: "A focus session in the default monochrome theme. The history panel is paged back to November, and the today panel counts sessions, minutes, and the streak.",
+      },
+      {
+        src: "/images/kamatis-preview-2.png",
+        title: "Catppuccin Mocha",
+        description: "One of ten themes. Moving through the picker previews each theme live, and kamatis remembers the one you keep.",
+      },
+      {
+        src: "/images/kamatis-preview-3.png",
+        title: "Gruvbox Light",
+        description: "A light theme. kamatis sets the terminal's background to the theme's own, so light themes work in a dark terminal.",
+      },
+      {
+        src: "/images/kamatis-preview-4.png",
+        title: "Rosé Pine",
+        description: "Heatmap shades blend from each theme's background to its focus color, so every theme gets its own scale.",
+      },
+    ],
+    sourceUrl: "https://github.com/artemiui/kamatis",
+  },
+  {
     id: "pareto",
     title: "Pareto frontier for in-silico drug design",
     summary: "Screening 33 plant compounds against 90+ proteins",

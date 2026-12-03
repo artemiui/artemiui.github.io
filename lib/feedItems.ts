@@ -111,6 +111,13 @@ const externalLinks: FeedItemType[] = [
     category: "Knowledge Sharing",
     description: "I designed and developed the official web platform for the Philippine Junior Data Science Challenge 2026 (PJDSC 2026), the flagship nationwide inter-collegiate competition organized by the UP Data Science Society centered on Public Health Analytics.",
   },
+  {
+    title: "kamatis — Pomodoro Timer for the Terminal",
+    date: "2026-12-03",
+    url: "https://github.com/artemiui/kamatis",
+    category: "Knowledge Sharing",
+    description: "I made kamatis, a Pomodoro timer for the terminal. The countdown is drawn in figlet's Slant font, and a GitHub-style heatmap beside it fills in with every focus session I finish. It started as an improvement on the pomodoro_timer example from Jane Street's bonsai_term, rebuilt in Go so it runs natively on Windows. Kamatis is Tagalog for tomato, just as pomodoro is Italian for it.",
+  },
 ];
 
 export async function getFeedItems(): Promise<FeedItemType[]> {
