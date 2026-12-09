@@ -6,7 +6,7 @@ import styles from "./narra.module.css";
 
 const repo = "https://github.com/artemiui/narra";
 const releases = `${repo}/releases/latest`;
-const doc = (file: string) => `${repo}/blob/v0.3.0/docs/${file}`;
+const doc = (file: string) => `${repo}/blob/v0.3.2/docs/${file}`;
 
 // Screens of the app. To update them, replace the files in public/narra/shots/ and keep the names.
 const shots = {
@@ -272,6 +272,9 @@ export default function NarraPage() {
             </li>
             <li>
               <b>A Trash of its own</b> Deleted cells and notes wait in Trash. Restore them, or delete them for good.
+            </li>
+            <li>
+              <b>Your own background</b> Set any image behind your notes. The sidebar and composer turn to frosted glass over it.
             </li>
           </ul>
         </section>
