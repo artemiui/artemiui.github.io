@@ -74,10 +74,10 @@ function Terminal({ label, lines }: { label: string; lines: string[] }) {
 
 // Measured on a generated 5,000-note (10 MB) workspace, release build: bench_large_workspace.
 const bench = [
-  { what: "Find a note by name", detail: "Fuzzy match over every note path (Ctrl+O)", time: "2", size: "128px" },
-  { what: "Backlinks for a note", detail: "Every note that links to it, with the sentence", time: "5", size: "112px" },
-  { what: "Search the text of every note", detail: "All 5,000 notes match: the worst case", time: "19", size: "96px" },
-  { what: "Rename a note and rewrite its links", detail: "Files moved and every [[link]] to it updated", time: "40", size: "80px" },
+  { what: "Find a note by name", time: "2", size: "128px" },
+  { what: "List a note's backlinks", time: "5", size: "112px" },
+  { what: "Search every note", time: "19", size: "96px" },
+  { what: "Rename a note and update its links", time: "40", size: "80px" },
 ];
 
 export default function NarraPage() {
@@ -108,11 +108,10 @@ export default function NarraPage() {
                   2<span className={styles.unit}>ms</span>
                 </b>
               </h1>
-              <p className={styles.pitch}>
-                Narra is a keyboard-native Markdown and LaTeX notes app for Windows and Linux. Your notes stay plain
-                files; a Rust core does the searching, so nothing makes you wait.
+              <p className={styles.pitch}>A keyboard-first notes app with live math, for Windows and Linux</p>
+              <p className={styles.source}>
+                <a href="#speed">Measured on 5,000 notes</a>
               </p>
-              <p className={styles.source}>Measured on 5,000 notes. Open source under MIT.</p>
               <div className={styles.actions}>
                 <div className={styles.split}>
                   <a className={styles.button} href={releases}>
@@ -134,9 +133,7 @@ export default function NarraPage() {
                         </a>
                       </li>
                       <li>
-                        <a href="#install">
-                          Build from source <small>any platform Tauri supports</small>
-                        </a>
+                        <a href="#install">Build from source</a>
                       </li>
                     </ul>
                   </details>
@@ -157,7 +154,6 @@ export default function NarraPage() {
                 priority
                 sizes="(max-width: 960px) 100vw, 640px"
               />
-              <figcaption className={styles.caption}>Narra 0.1.0 on Windows, in the True Dark theme.</figcaption>
             </figure>
           </section>
         </main>
@@ -166,19 +162,12 @@ export default function NarraPage() {
       <section id="speed" className={`${styles.light} ${styles.section}`} aria-labelledby="speed-title">
         <div className={styles.wrap}>
           <h2 id="speed-title" className={styles.title}>
-            Measured, not promised
+            Times on 5,000 notes
           </h2>
-          <p className={styles.lede}>
-            Rust indexes the notes folder, keeps it current as files change, and answers every query on its own
-            threads. These are the times on a generated workspace of 5,000 notes.
-          </p>
           <dl className={styles.bench}>
             {bench.map((b) => (
               <div key={b.what} className={styles.row}>
-                <dt>
-                  {b.what}
-                  <span>{b.detail}</span>
-                </dt>
+                <dt>{b.what}</dt>
                 <dd style={{ fontSize: b.size }}>
                   {b.time}
                   <span className={styles.unit}>ms</span>
@@ -187,8 +176,7 @@ export default function NarraPage() {
             ))}
           </dl>
           <p className={styles.ticket}>
-            Source: <code className={styles.code}>bench_large_workspace</code>, release build, 5,000 notes, 10 MB, in the
-            Narra repository.
+            Source: <code className={styles.code}>bench_large_workspace</code>, release build
           </p>
         </div>
       </section>
@@ -196,9 +184,8 @@ export default function NarraPage() {
       <section id="features" className={`${styles.dark} ${styles.section}`} aria-labelledby="features-title">
         <div className={styles.wrap}>
           <h2 id="features-title" className={styles.title}>
-            Built for notes with math in them
+            Built for notes with math
           </h2>
-          <p className={styles.lede}>Lecture notes, reading notes, a thesis in pieces. Everything links up, and everything stays a file.</p>
           <figure className={styles.shotWide}>
             <Image
               src="/narra/narra-workspace.png"
@@ -216,21 +203,20 @@ export default function NarraPage() {
                   <span>Lecture 4</span>
                 </div>
                 <div className={styles.vbody}>
-                <div>
-                  Related: [[lec<span className={styles.wiki}>|</span>]]
+                  <div>
+                    Related: [[lec<span className={styles.wiki}>|</span>]]
+                  </div>
+                  <ul>
+                    <li className={styles.on}>Lecture 3 — Newton</li>
+                    <li>Lecture 4 — Lagrangian</li>
+                    <li>Lecture 5 — Hamilton</li>
+                  </ul>
                 </div>
-                <ul>
-                  <li className={styles.on}>Lecture 3 — Newton</li>
-                  <li>Lecture 4 — Lagrangian</li>
-                  <li>Lecture 5 — Hamilton</li>
-                </ul>
-</div>
               </div>
               <div>
-                <h3>Links that keep up</h3>
+                <h3>Links and backlinks</h3>
                 <p>
-                  Type <code className={styles.code}>[[</code> to link a note. Every note lists what links to it, and
-                  renaming one rewrites every link.
+                  Type <code className={styles.code}>[[</code> to link a note. Renaming a note updates every link to it.
                 </p>
               </div>
             </article>
@@ -241,38 +227,14 @@ export default function NarraPage() {
                   <span>Problem set 3</span>
                 </div>
                 <div className={styles.vbody}>
-                <div className={styles.code}>$\int_0^1 x^2\,dx$</div>
-                <div className={styles.math} dangerouslySetInnerHTML={math("\\int_0^1 x^2\\,dx = \\tfrac{1}{3}")} />
-</div>
-              </div>
-              <div>
-                <h3>Math, rendered as you type</h3>
-                <p>
-                  LaTeX renders live with KaTeX. Keywords like <code className={styles.code}>alpha</code> expand as you
-                  type, and <Keys keys={["Ctrl", "M"]} /> finds any symbol.
-                </p>
-              </div>
-            </article>
-            <article className={styles.feature}>
-              <div className={styles.vignette} aria-hidden>
-                <div className={styles.titlebar}>
-                  <i className={styles.closebox} />
-                  <span>~/notes</span>
+                  <div className={styles.code}>$\int_0^1 x^2\,dx$</div>
+                  <div className={styles.math} dangerouslySetInnerHTML={math("\\int_0^1 x^2\\,dx = \\tfrac{1}{3}")} />
                 </div>
-                <div className={styles.vbody}>
-                <div className={styles.code}>~/notes</div>
-                <ul className={styles.code}>
-                  <li>physics/lecture-04.md</li>
-                  <li>thesis/chapter-2.md</li>
-                  <li>attachments/figure-1.png</li>
-                </ul>
-</div>
               </div>
               <div>
-                <h3>Plain files you own</h3>
+                <h3>Math as you type</h3>
                 <p>
-                  Notes are <code className={styles.code}>.md</code> files in a folder you choose. No account, no
-                  lock-in. Open them in anything.
+                  LaTeX renders live. <Keys keys={["Ctrl", "M"]} /> finds any symbol.
                 </p>
               </div>
             </article>
@@ -283,29 +245,29 @@ export default function NarraPage() {
                   <span>Shortcuts</span>
                 </div>
                 <div className={styles.vbody}>
-                <dl className={styles.keys}>
-                  <dt>
-                    <Keys keys={["Ctrl", "O"]} />
-                  </dt>
-                  <dd>Find a note</dd>
-                  <dt>
-                    <Keys keys={["Ctrl", "Shift", "F"]} />
-                  </dt>
-                  <dd>Search every note</dd>
-                  <dt>
-                    <Keys keys={["Ctrl", "Shift", "O"]} />
-                  </dt>
-                  <dd>Jump to a heading</dd>
-                  <dt>
-                    <Keys keys={["Alt", "←"]} />
-                  </dt>
-                  <dd>Go back</dd>
-                </dl>
-</div>
+                  <dl className={styles.keys}>
+                    <dt>
+                      <Keys keys={["Ctrl", "O"]} />
+                    </dt>
+                    <dd>Find a note</dd>
+                    <dt>
+                      <Keys keys={["Ctrl", "Shift", "F"]} />
+                    </dt>
+                    <dd>Search every note</dd>
+                    <dt>
+                      <Keys keys={["Ctrl", "Shift", "O"]} />
+                    </dt>
+                    <dd>Jump to a heading</dd>
+                    <dt>
+                      <Keys keys={["Alt", "←"]} />
+                    </dt>
+                    <dd>Go back</dd>
+                  </dl>
+                </div>
               </div>
               <div>
-                <h3>Everything one shortcut away</h3>
-                <p>Search, outline, history and every command live on the keyboard. The mouse is optional.</p>
+                <h3>Keyboard first</h3>
+                <p>Every command has a shortcut.</p>
               </div>
             </article>
           </div>
@@ -314,16 +276,12 @@ export default function NarraPage() {
             <dl>
               <dt>Later</dt>
               <dd>
-                A queue for things to read or watch, in its own sidebar tab. Paste a link to an Instagram reel, a TikTok,
-                a YouTube Short or video, or an article. Narra fetches the title and thumbnail once, keeps them on your
-                machine, and shows a card. Open it, drop it into a note, or mark it done.
+                A sidebar queue for reels, videos and articles. Paste a link to save it as a card.
               </dd>
-              <dt>A quieter dark theme</dt>
-              <dd>
-                Near-black surfaces and hairline borders, so the notes stand out and the chrome does not. Just as fast.
-              </dd>
-              <dt>A new app icon</dt>
-              <dd>The Seed gets a redraw.</dd>
+              <dt>Dark theme</dt>
+              <dd>Near-black surfaces and hairline borders</dd>
+              <dt>New app icon</dt>
+              <dd>A redrawn Seed</dd>
             </dl>
           </section>
         </div>
@@ -334,32 +292,14 @@ export default function NarraPage() {
           <h2 id="install-title" className={styles.title}>
             Install
           </h2>
-          <ol className={styles.steps}>
-            <li>
-              <h3>Download</h3>
-              <p>
-                Get the Windows installer or a Linux build from <a href={releases}>GitHub Releases</a>.
-              </p>
-            </li>
-            <li>
-              <h3>Open a folder</h3>
-              <p>Pick any folder of notes, or let Narra create one with a short welcome note.</p>
-            </li>
-            <li>
-              <h3>Write</h3>
-              <p>
-                Press <Keys keys={["Ctrl", "N"]} /> for a new note. It saves as you type.
-              </p>
-            </li>
-          </ol>
+          <p className={styles.lede}>
+            Windows installer, Linux AppImage and .deb on <a href={releases}>GitHub Releases</a>
+          </p>
           <div className={styles.fromSource}>
             <div>
               <h3>Or build from source</h3>
               <p>
-                Needs Node.js 22, npm and stable Rust; Windows also needs the MSVC C++ Build Tools and WebView2.
-              </p>
-              <p>
-                <a href={doc("getting-started.md")}>Full prerequisites</a>
+                Needs Node.js 22 and Rust. <a href={doc("getting-started.md")}>All prerequisites</a>
               </p>
             </div>
             <div className={styles.terminals}>
@@ -371,23 +311,18 @@ export default function NarraPage() {
         </div>
       </section>
 
-      <section className={`${styles.ditherField} ${styles.closing}`} aria-labelledby="close-title">
+      <section className={`${styles.ditherField} ${styles.dark} ${styles.closing}`} aria-labelledby="close-title">
         <div className={styles.wrap}>
           <Seed size={128} />
           <h2 id="close-title" className={styles.title}>
-            Open source, start to finish
+            Open source under MIT
           </h2>
-          <p className={styles.lede}>Narra is MIT licensed. Read the code, file an issue, or make it yours.</p>
-          <div className={`${styles.actions} ${styles.dark}`} style={{ background: "transparent" }}>
+          <div className={styles.actions}>
             <a className={styles.button} href={repo}>
               View on GitHub
             </a>
             <a className={styles.ghost} href={doc("user-guide.md")}>
               <span>User guide</span>
-              <Arrow />
-            </a>
-            <a className={styles.ghost} href={`${repo}/releases`}>
-              <span>Releases</span>
               <Arrow />
             </a>
           </div>
@@ -396,7 +331,7 @@ export default function NarraPage() {
 
       <footer className={`${styles.dark}`}>
         <div className={`${styles.wrap} ${styles.footer}`}>
-          <span>Narra · MIT license</span>
+          <span>Narra</span>
           <Link href="/">artemiui</Link>
         </div>
       </footer>

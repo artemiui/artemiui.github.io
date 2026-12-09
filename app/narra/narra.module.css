@@ -519,10 +519,10 @@
   font-weight: 500;
 }
 
-/* Features: two by two, each with a one-bit vignette of the interface. */
+/* Features: three across, each with a one-bit vignette of the interface. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;
   margin-top: 56px;
   border: 2px solid var(--paper);
