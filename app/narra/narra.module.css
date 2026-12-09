@@ -544,6 +544,39 @@
   max-width: 46ch;
   margin: 8px 0 0;
 }
+/* Upcoming release notes under the feature grid: plain text, no illustration. */
+.next {
+  margin-top: 56px;
+  padding: 24px 32px;
+  border: 1px dashed var(--paper);
+}
+.next h3 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.next dl {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 12px 24px;
+  margin: 0;
+}
+.next dt {
+  font-weight: 600;
+}
+.next dd {
+  max-width: 62ch;
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .next dl {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .next dd + dt {
+    margin-top: 12px;
+  }
+}
 /* Each feature shows a small one-bit Narra window, not a card inside a card. */
 .vignette {
   position: relative;

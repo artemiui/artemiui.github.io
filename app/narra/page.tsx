@@ -309,6 +309,23 @@ export default function NarraPage() {
               </div>
             </article>
           </div>
+          <section className={styles.next} aria-labelledby="next-title">
+            <h3 id="next-title">In the next release</h3>
+            <dl>
+              <dt>Later</dt>
+              <dd>
+                A queue for things to read or watch, in its own sidebar tab. Paste a link to an Instagram reel, a TikTok,
+                a YouTube Short or video, or an article. Narra fetches the title and thumbnail once, keeps them on your
+                machine, and shows a card. Open it, drop it into a note, or mark it done.
+              </dd>
+              <dt>A quieter dark theme</dt>
+              <dd>
+                Near-black surfaces and hairline borders, so the notes stand out and the chrome does not. Just as fast.
+              </dd>
+              <dt>A new app icon</dt>
+              <dd>The Seed gets a redraw.</dd>
+            </dl>
+          </section>
         </div>
       </section>
 
