@@ -140,7 +140,7 @@ export default function NarraPage() {
           <h1 id="headline" className={styles.headline}>
             Write it down
             <br />
-            before it&rsquo;s gone.
+            before it&rsquo;s gone
           </h1>
           <p className={styles.pitch}>
             A small, quiet notes app. Press <Keys keys={["Ctrl", "N"]} /> and type. Short notes, kept as plain files you
@@ -196,17 +196,17 @@ export default function NarraPage() {
           </p>
           <ul className={styles.points}>
             <li>
-              <b>One shortcut to a new note.</b> <Keys keys={["Ctrl", "N"]} /> opens a blank note, ready for typing.
+              <b>One shortcut to a new note</b> <Keys keys={["Ctrl", "N"]} /> opens a blank note, ready for typing.
             </li>
             <li>
-              <b>Link as you go.</b> Type <code className={styles.code}>[[</code> to link a note. Renaming a note
+              <b>Link as you go</b> Type <code className={styles.code}>[[</code> to link a note. Renaming a note
               updates every link to it.
             </li>
             <li>
-              <b>Math as you type.</b> LaTeX renders live, and <Keys keys={["Ctrl", "M"]} /> finds any symbol.
+              <b>Math as you type</b> LaTeX renders live, and <Keys keys={["Ctrl", "M"]} /> finds any symbol.
             </li>
             <li>
-              <b>Find it again.</b> <Keys keys={["Ctrl", "O"]} /> finds a note by name and{" "}
+              <b>Find it again</b> <Keys keys={["Ctrl", "O"]} /> finds a note by name and{" "}
               <Keys keys={["Ctrl", "Shift", "F"]} /> searches every note.
             </li>
           </ul>
@@ -231,7 +231,7 @@ export default function NarraPage() {
           <h2 id="quiet-title" className={styles.title}>
             Quiet by default
           </h2>
-          <ul className={styles.cards}>
+          <ul className={styles.quiet}>
             <li>
               <h3>Dark and calm</h3>
               <p>Near-black surfaces and hairline borders. Nothing blinks for attention.</p>

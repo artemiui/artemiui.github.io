@@ -81,7 +81,7 @@ The page leads with writing, not searching. The hero is the animated seedling ma
 ## Colors
 
 - **bg** `#000`: the page ground.
-- **surface** `#0e0e0e`: frames, stat cards, feature cards, terminals, menus.
+- **surface** `#0e0e0e`: frames, stat cards, terminals, menus.
 - **raised** `#1a1a1a`: secondary buttons, keycaps, the selected row in the 0.3 mock, the composer.
 - **line** `#222`: 1px borders and rules.
 - **text** `#f5f5f5`: headlines, body emphasis, the primary button's fill.
@@ -102,7 +102,7 @@ Geist for everything people read; Geist Mono for commands and file names.
 
 ## Layout
 
-One centered column, `min(1180px, 100% - 48px)`. The hero is centered; every other section is left-aligned. Sections are separated by space alone (144px), not by grounds or rules. Two-up sections (`duo`) put copy left and a frame right at 0.8fr / 1.2fr and stack below 960px. Stat cards are three across, feature cards four across (two at 960px, one at 640px).
+One centered column, `min(1180px, 100% - 48px)`. The hero is centered; every other section is left-aligned. Sections are separated by space alone (144px), not by grounds or rules. Two-up sections (`duo`) put copy left and a frame right at 0.8fr / 1.2fr and stack below 960px. Stat cards are three across; the "Quiet by default" points are four columns under hairline rules (two at 960px, one at 640px).
 
 ## Components
 
