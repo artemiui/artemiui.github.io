@@ -14,7 +14,7 @@ Primary: students and researchers who take lecture, reading and research notes t
 
 ## Product Purpose
 
-Narra is a fast, keyboard-native Markdown and LaTeX notes app. Notes are plain `.md` files in a folder the user chooses. Success for the landing page: a visitor believes Narra is fast and downloads it.
+Narra is a keyboard-first notes app with live math, for Windows and Linux. Success for the landing page: a visitor believes Narra is fast and downloads it.
 
 ## Positioning
 

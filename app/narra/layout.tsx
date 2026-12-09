@@ -20,7 +20,7 @@ const silkscreen = Silkscreen({
 
 const title = "Narra";
 const description =
-  "A fast, keyboard-native Markdown and LaTeX notes app for Windows and Linux. Notes are plain .md files in a folder you choose.";
+  "A keyboard-first notes app with live math, for Windows and Linux.";
 const url = new URL("/narra", siteConfig.url).href;
 const images = [
   {
