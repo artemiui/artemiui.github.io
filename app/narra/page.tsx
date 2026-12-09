@@ -6,17 +6,17 @@ import styles from "./narra.module.css";
 
 const repo = "https://github.com/artemiui/narra";
 const releases = `${repo}/releases/latest`;
-const doc = (file: string) => `${repo}/blob/v0.2.1/docs/${file}`;
+const doc = (file: string) => `${repo}/blob/v0.3.0/docs/${file}`;
 
 // Screens of the app. To update them, replace the files in public/narra/shots/ and keep the names.
 const shots = {
   hero: {
     src: "/narra/shots/hero.webp",
-    alt: "Narra in its dark theme: a lecture note on Lagrangian mechanics with rendered equations, and the notes folder in the sidebar",
+    alt: "Narra 0.3: a lecture note on Lagrangian mechanics as four numbered cells with rendered equations, folders in the sidebar and the composer at the bottom",
   },
   later: {
     src: "/narra/shots/later.webp",
-    alt: "A Later board in Narra holding saved articles and images as cards",
+    alt: "A Later board in Narra holding saved videos and articles as cards",
   },
 };
 
@@ -136,7 +136,7 @@ export default function NarraPage() {
             height={160}
             fetchPriority="high"
           />
-          <p className={styles.eyebrow}>Narra 0.2 for Windows and Linux</p>
+          <p className={styles.eyebrow}>Narra 0.3 for Windows and Linux</p>
           <h1 id="headline" className={styles.headline}>
             Write it down
             <br />
@@ -251,44 +251,29 @@ export default function NarraPage() {
           </ul>
         </section>
 
-        <section id="next" className={`${styles.wrap} ${styles.section} ${styles.duo}`} aria-labelledby="next-title">
-          <div>
-            <p className={styles.badge}>Coming in 0.3</p>
-            <h2 id="next-title" className={styles.title}>
-              Notes in bite-sized cells
-            </h2>
-            <p className={styles.lede}>
-              Narra 0.3 is being rebuilt around a chat-style flow. Each file becomes a channel of short, dated cells,
-              folders become categories, and you write from a composer at the bottom. Drag a cell to reorder it.
-            </p>
-          </div>
-          <figure className={styles.mock}>
-            <div className={styles.mockFrame} aria-hidden>
-              <div className={styles.mockSide}>
-                <span className={styles.mockCat}>Physics 201</span>
-                <span className={styles.mockOn}># lecture-4</span>
-                <span># problem-sets</span>
-                <span className={styles.mockCat}>Daily</span>
-                <span># today</span>
-              </div>
-              <div className={styles.mockMain}>
-                <div className={styles.cell}>
-                  <time>9:02</time>
-                  <p>Pick coordinates q, write L = T &minus; V.</p>
-                </div>
-                <div className={styles.cell}>
-                  <time>9:14</time>
-                  <p>Pendulum: same equation as Newton, no forces drawn.</p>
-                </div>
-                <div className={styles.cell}>
-                  <time>9:31</time>
-                  <p>Ask: why stationary and not minimum?</p>
-                </div>
-                <div className={styles.composer}>Write a note&hellip;</div>
-              </div>
-            </div>
-            <figcaption>Design preview of 0.3, not a screenshot</figcaption>
-          </figure>
+        <section id="next" className={`${styles.wrap} ${styles.section}`} aria-labelledby="next-title">
+          <h2 id="next-title" className={styles.title}>
+            New in 0.3: notes in cells
+          </h2>
+          <p className={styles.lede}>
+            Each note is a stack of short cells, like a notebook. Folders hold your notes, and a small icon marks a note
+            or a Later board.
+          </p>
+          <ul className={styles.points}>
+            <li>
+              <b>Write at the bottom</b> Enter starts a new line, <Keys keys={["Ctrl", "Enter"]} /> adds the cell.
+              Type <code className={styles.code}>/</code> for headings, lists, math and tables.
+            </li>
+            <li>
+              <b>Paste anything</b> Images, videos and links become previews inside the cell.
+            </li>
+            <li>
+              <b>Move cells around</b> Drag a cell, or use its arrows. The info icon shows when you wrote it.
+            </li>
+            <li>
+              <b>A Trash of its own</b> Deleted cells and notes wait in Trash. Restore them, or delete them for good.
+            </li>
+          </ul>
         </section>
 
         <section id="install" className={`${styles.wrap} ${styles.section}`} aria-labelledby="install-title">
