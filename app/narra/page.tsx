@@ -1,64 +1,58 @@
-import katex from "katex";
+import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
 import CopyButton from "./CopyButton";
-import Image from "next/image";
 import styles from "./narra.module.css";
 
 const repo = "https://github.com/artemiui/narra";
 const releases = `${repo}/releases/latest`;
 const doc = (file: string) => `${repo}/blob/v0.2.1/docs/${file}`;
 
-// The Seed on its 32 × 32 grid, from brand/narra-icon.svg in the Narra repository.
-const seed =
-  "M17 5h3v1h-3zM7 6h4v1h-4zM15 6h5v1h-5zM7 7h5v1h-5zM15 7h4v1h-4zM6 8h7v1h-7zM14 8h4v1h-4zM9 9h8v1h-8zM11 10h3v1h-3zM12 11h2v1h-2zM12 12h2v1h-2zM12 13h2v1h-2zM11 14h10v1h-10zM9 15h14v1h-14zM7 16h18v1h-18zM6 17h20v1h-20zM6 18h20v1h-20zM6 19h11v1h-11zM20 19h2v1h-2zM25 19h1v1h-1zM6 20h20v1h-20zM6 21h20v1h-20zM6 22h20v1h-20zM7 23h18v1h-18zM9 24h14v1h-14zM11 25h10v1h-10z";
-
-function Seed({ size, tile = true }: { size: number; tile?: boolean }) {
-  return (
-    <svg className={styles.sprite} width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      {tile && <rect width="32" height="32" rx="7" fill="#000" stroke="#fff" strokeWidth={size >= 96 ? 0.5 : 1} />}
-      <path fill="#fff" d={seed} />
-    </svg>
-  );
-}
+// Screens of the app. To update them, replace the files in public/narra/shots/ and keep the names.
+const shots = {
+  hero: {
+    src: "/narra/shots/hero.webp",
+    alt: "Narra in its dark theme: a lecture note on Lagrangian mechanics with rendered equations, and the notes folder in the sidebar",
+  },
+  later: {
+    src: "/narra/shots/later.webp",
+    alt: "A Later board in Narra holding saved articles and images as cards",
+  },
+};
 
 function Chevron() {
   return (
-    <svg width="14" height="14" viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden>
-      <path fill="currentColor" d="M0 2h1v1H0zM1 3h1v1H1zM2 4h1v1H2zM3 5h1v1H3zM4 4h1v1H4zM5 3h1v1H5zM6 2h1v1H6z" />
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+      <path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function Arrow() {
   return (
-    <svg width="14" height="14" viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden>
-      <path fill="currentColor" d="M2 0h5v5H6V2H5v1H4v1H3v1H2v1H1v1H0V6h1V5h1V4h1V3h1V2h1V1H2z" />
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
+      <path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-const math = (tex: string, display = true) => ({
-  __html: katex.renderToString(tex, { displayMode: display, throwOnError: false, output: "html" }),
-});
-
 function Keys({ keys }: { keys: string[] }) {
   return (
-    <>
+    <span className={styles.keys}>
       {keys.map((k, i) => (
         <Fragment key={k}>
           {i > 0 && <span className="sr-only">+</span>}
           <kbd className={styles.kbd}>{k}</kbd>
         </Fragment>
       ))}
-    </>
+    </span>
   );
 }
 
 function Terminal({ label, lines }: { label: string; lines: string[] }) {
   return (
     <div className={styles.terminal}>
-      <pre className={styles.code}>
+      <pre>
         {lines.map((line) => (
           <Fragment key={line}>
             <span aria-hidden>$ </span>
@@ -72,267 +66,286 @@ function Terminal({ label, lines }: { label: string; lines: string[] }) {
   );
 }
 
-// Measured on a generated 5,000-note (10 MB) workspace, release build: bench_large_workspace.
-const bench = [
-  { what: "Find a note by name", time: "2", size: "128px" },
-  { what: "List a note's backlinks", time: "5", size: "112px" },
-  { what: "Search every note", time: "19", size: "96px" },
-  { what: "Rename a note and update its links", time: "40", size: "80px" },
+function Download() {
+  return (
+    <div className={styles.split}>
+      <a className={styles.primary} href={releases}>
+        Download for Windows
+      </a>
+      <details className={styles.more}>
+        <summary aria-label="Other downloads">
+          <Chevron />
+        </summary>
+        <ul className={styles.menu}>
+          <li>
+            <a href={releases}>
+              Windows <small>installer, 5.7 MB</small>
+            </a>
+          </li>
+          <li>
+            <a href={releases}>
+              Linux <small>.deb, .rpm, AppImage</small>
+            </a>
+          </li>
+          <li>
+            <a href="#install">Build from source</a>
+          </li>
+        </ul>
+      </details>
+    </div>
+  );
+}
+
+// Every figure has an entry in the Sources list at the foot of the page.
+const stats = [
+  { value: "~5", unit: "MB", what: "of memory for Narra itself at idle, as its title bar reports it", note: 1 },
+  { value: "5.7", unit: "MB", what: "Windows installer download", note: 2 },
+  { value: "~2", unit: "ms", what: "to find a note by name among 5,000", note: 3 },
 ];
 
 export default function NarraPage() {
   return (
     <div className={styles.page}>
-      <div className={styles.dark}>
-        <header className={`${styles.wrap} ${styles.bar}`}>
-          <a href="#top" className={styles.brand} aria-label="Narra">
-            <Seed size={32} />
-            <span className={styles.wordmark} aria-hidden>
-              NARRA
-            </span>
+      <header className={styles.bar}>
+        <div className={`${styles.wrap} ${styles.barInner}`}>
+          <a href="#top" className={styles.brand}>
+            <Image src="/narra/narra-mark.svg" alt="" width={20} height={20} className={styles.brandMark} />
+            Narra
           </a>
           <nav className={styles.nav} aria-label="Narra">
-            <a href="#speed">Speed</a>
-            <a href="#features">Features</a>
+            <a href="#notes">Notes</a>
+            <a href="#later">Later</a>
+            <a href="#next">0.3</a>
             <a href="#install">Install</a>
             <a href={repo}>GitHub</a>
           </nav>
-        </header>
+          <a className={styles.barCta} href={releases}>
+            Download
+          </a>
+        </div>
+      </header>
 
-        <main id="top">
-          <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="headline">
-            <div>
-              <h1 id="headline" className={styles.headline}>
-                Find any note in{" "}
-                <b>
-                  2<span className={styles.unit}>ms</span>
-                </b>
-              </h1>
-              <p className={styles.pitch}>A keyboard-first notes app with live math, for Windows and Linux</p>
-              <p className={styles.source}>
-                <a href="#speed">Measured on 5,000 notes</a>
-              </p>
-              <div className={styles.actions}>
-                <div className={styles.split}>
-                  <a className={styles.button} href={releases}>
-                    Download for Windows
-                  </a>
-                  <details className={styles.more}>
-                    <summary aria-label="Other downloads">
-                      <Chevron />
-                    </summary>
-                    <ul className={styles.menu}>
-                      <li>
-                        <a href={releases}>
-                          Windows <small>installer</small>
-                        </a>
-                      </li>
-                      <li>
-                        <a href={releases}>
-                          Linux <small>AppImage, .deb</small>
-                        </a>
-                      </li>
-                      <li>
-                        <a href="#install">Build from source</a>
-                      </li>
-                    </ul>
-                  </details>
-                </div>
-                <a className={styles.ghost} href={repo}>
-                  <span>View source</span>
-                  <Arrow />
-                </a>
-              </div>
-            </div>
+      <main id="top">
+        <section className={`${styles.wrap} ${styles.hero}`} aria-labelledby="headline">
+          {/* eslint-disable-next-line @next/next/no-img-element -- an <img> keeps the SVG's own animation and its reduced-motion rule */}
+          <img
+            className={styles.logo}
+            src="/narra/narra-animated.svg"
+            alt="Narra"
+            width={160}
+            height={160}
+            fetchPriority="high"
+          />
+          <p className={styles.eyebrow}>Narra 0.2 for Windows and Linux</p>
+          <h1 id="headline" className={styles.headline}>
+            Write it down
+            <br />
+            before it&rsquo;s gone.
+          </h1>
+          <p className={styles.pitch}>
+            A small, quiet notes app. Press <Keys keys={["Ctrl", "N"]} /> and type. Short notes, kept as plain files you
+            own.
+          </p>
+          <div className={styles.actions}>
+            <Download />
+            <a className={styles.secondary} href={repo}>
+              View source <Arrow />
+            </a>
+          </div>
+          <figure className={styles.shot}>
+            <Image
+              src={shots.hero.src}
+              alt={shots.hero.alt}
+              width={2560}
+              height={1600}
+              priority
+              sizes="(max-width: 1228px) 100vw, 1180px"
+            />
+          </figure>
+        </section>
 
-            <figure className={styles.shot}>
-              <Image
-                src="/narra/narra-finder.png"
-                alt="Narra with the Ctrl+O finder open over a lecture note, matching “lag” to Lecture 4 — Lagrangian mechanics"
-                width={2560}
-                height={1600}
-                priority
-                sizes="(max-width: 960px) 100vw, 640px"
-              />
-            </figure>
-          </section>
-        </main>
-      </div>
-
-      <section id="speed" className={`${styles.light} ${styles.section}`} aria-labelledby="speed-title">
-        <div className={styles.wrap}>
-          <h2 id="speed-title" className={styles.title}>
-            Times on 5,000 notes
+        <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="light-title">
+          <h2 id="light-title" className={styles.title}>
+            Light enough to leave open
           </h2>
-          <dl className={styles.bench}>
-            {bench.map((b) => (
-              <div key={b.what} className={styles.row}>
-                <dt>{b.what}</dt>
-                <dd style={{ fontSize: b.size }}>
-                  {b.time}
-                  <span className={styles.unit}>ms</span>
+          <p className={styles.lede}>Narra starts small and stays small, so it is there the moment a thought shows up.</p>
+          <dl className={styles.stats}>
+            {stats.map((s) => (
+              <div key={s.what} className={styles.stat}>
+                <dd>
+                  {s.value}
+                  <span className={styles.unit}>{s.unit}</span>
                 </dd>
+                <dt>
+                  {s.what}
+                  <a href={`#source-${s.note}`} className={styles.ref} aria-label={`Source ${s.note}`}>
+                    {s.note}
+                  </a>
+                </dt>
               </div>
             ))}
           </dl>
-          <p className={styles.ticket}>
-            Source: <code className={styles.code}>bench_large_workspace</code>, release build
-          </p>
-        </div>
-      </section>
+        </section>
 
-      <section id="features" className={`${styles.dark} ${styles.section}`} aria-labelledby="features-title">
-        <div className={styles.wrap}>
-          <h2 id="features-title" className={styles.title}>
-            Built for notes with math
+        <section id="notes" className={`${styles.wrap} ${styles.section}`} aria-labelledby="notes-title">
+          <h2 id="notes-title" className={styles.title}>
+            Capture first, sort later
           </h2>
-          <figure className={styles.shotWide}>
-            <Image
-              src="/narra/narra-workspace.png"
-              alt="A lecture note in Narra: equations rendered with KaTeX, links to other notes, and the notes folder in the sidebar"
-              width={2560}
-              height={1600}
-              sizes="(max-width: 1180px) 100vw, 1180px"
-            />
-          </figure>
-          <div className={styles.grid}>
-            <article className={styles.feature}>
-              <div className={styles.vignette} aria-hidden>
-                <div className={styles.titlebar}>
-                  <i className={styles.closebox} />
-                  <span>Lecture 4</span>
-                </div>
-                <div className={styles.vbody}>
-                  <div>
-                    Related: [[lec<span className={styles.wiki}>|</span>]]
-                  </div>
-                  <ul>
-                    <li className={styles.on}>Lecture 3 — Newton</li>
-                    <li>Lecture 4 — Lagrangian</li>
-                    <li>Lecture 5 — Hamilton</li>
-                  </ul>
-                </div>
-              </div>
-              <div>
-                <h3>Links and backlinks</h3>
-                <p>
-                  Type <code className={styles.code}>[[</code> to link a note. Renaming a note updates every link to it.
-                </p>
-              </div>
-            </article>
-            <article className={styles.feature}>
-              <div className={styles.vignette} aria-hidden>
-                <div className={styles.titlebar}>
-                  <i className={styles.closebox} />
-                  <span>Problem set 3</span>
-                </div>
-                <div className={styles.vbody}>
-                  <div className={styles.code}>$\int_0^1 x^2\,dx$</div>
-                  <div className={styles.math} dangerouslySetInnerHTML={math("\\int_0^1 x^2\\,dx = \\tfrac{1}{3}")} />
-                </div>
-              </div>
-              <div>
-                <h3>Math as you type</h3>
-                <p>
-                  LaTeX renders live. <Keys keys={["Ctrl", "M"]} /> finds any symbol.
-                </p>
-              </div>
-            </article>
-            <article className={styles.feature}>
-              <div className={styles.vignette} aria-hidden>
-                <div className={styles.titlebar}>
-                  <i className={styles.closebox} />
-                  <span>Shortcuts</span>
-                </div>
-                <div className={styles.vbody}>
-                  <dl className={styles.keys}>
-                    <dt>
-                      <Keys keys={["Ctrl", "O"]} />
-                    </dt>
-                    <dd>Find a note</dd>
-                    <dt>
-                      <Keys keys={["Ctrl", "Shift", "F"]} />
-                    </dt>
-                    <dd>Search every note</dd>
-                    <dt>
-                      <Keys keys={["Ctrl", "Shift", "O"]} />
-                    </dt>
-                    <dd>Jump to a heading</dd>
-                    <dt>
-                      <Keys keys={["Alt", "←"]} />
-                    </dt>
-                    <dd>Go back</dd>
-                  </dl>
-                </div>
-              </div>
-              <div>
-                <h3>Keyboard first</h3>
-                <p>Every command has a shortcut.</p>
-              </div>
-            </article>
-          </div>
-          <section className={styles.next} aria-labelledby="next-title">
-            <h3 id="next-title">New in 0.2</h3>
-            <dl>
-              <dt>Later</dt>
-              <dd>Boards for reels, videos, articles and images. Copy one, press Ctrl+V.</dd>
-              <dt>Dark theme</dt>
-              <dd>Near-black surfaces and hairline borders</dd>
-              <dt>Workspaces</dt>
-              <dd>Keep several note folders and switch from the sidebar</dd>
-              <dt>Updates</dt>
-              <dd>Narra updates itself from here on</dd>
-            </dl>
-          </section>
-        </div>
-      </section>
+          <p className={styles.lede}>
+            Notes stay short and quick to write. Folders and links keep them together without getting in the way.
+          </p>
+          <ul className={styles.points}>
+            <li>
+              <b>One shortcut to a new note.</b> <Keys keys={["Ctrl", "N"]} /> opens a blank note, ready for typing.
+            </li>
+            <li>
+              <b>Link as you go.</b> Type <code className={styles.code}>[[</code> to link a note. Renaming a note
+              updates every link to it.
+            </li>
+            <li>
+              <b>Math as you type.</b> LaTeX renders live, and <Keys keys={["Ctrl", "M"]} /> finds any symbol.
+            </li>
+            <li>
+              <b>Find it again.</b> <Keys keys={["Ctrl", "O"]} /> finds a note by name and{" "}
+              <Keys keys={["Ctrl", "Shift", "F"]} /> searches every note.
+            </li>
+          </ul>
+        </section>
 
-      <section id="install" className={`${styles.light} ${styles.section}`} aria-labelledby="install-title">
-        <div className={styles.wrap}>
+        <section id="later" className={`${styles.wrap} ${styles.section} ${styles.duo}`} aria-labelledby="later-title">
+          <div>
+            <h2 id="later-title" className={styles.title}>
+              Later, for everything else
+            </h2>
+            <p className={styles.lede}>
+              Boards for the reels, videos, articles and images you mean to get back to. Copy one and press{" "}
+              <Keys keys={["Ctrl", "V"]} />.
+            </p>
+          </div>
+          <figure className={styles.shot}>
+            <Image src={shots.later.src} alt={shots.later.alt} width={2560} height={1600} sizes="(max-width: 960px) 100vw, 720px" />
+          </figure>
+        </section>
+
+        <section className={`${styles.wrap} ${styles.section}`} aria-labelledby="quiet-title">
+          <h2 id="quiet-title" className={styles.title}>
+            Quiet by default
+          </h2>
+          <ul className={styles.cards}>
+            <li>
+              <h3>Dark and calm</h3>
+              <p>Near-black surfaces and hairline borders. Nothing blinks for attention.</p>
+            </li>
+            <li>
+              <h3>Workspaces</h3>
+              <p>Keep several note folders and switch between them from the sidebar.</p>
+            </li>
+            <li>
+              <h3>Updates itself</h3>
+              <p>New versions install from inside the app.</p>
+            </li>
+            <li>
+              <h3>Your files</h3>
+              <p>Every note is a Markdown file in a folder you choose. Open source under MIT.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section id="next" className={`${styles.wrap} ${styles.section} ${styles.duo}`} aria-labelledby="next-title">
+          <div>
+            <p className={styles.badge}>Coming in 0.3</p>
+            <h2 id="next-title" className={styles.title}>
+              Notes in bite-sized cells
+            </h2>
+            <p className={styles.lede}>
+              Narra 0.3 is being rebuilt around a chat-style flow. Each file becomes a channel of short, dated cells,
+              folders become categories, and you write from a composer at the bottom. Drag a cell to reorder it.
+            </p>
+          </div>
+          <figure className={styles.mock}>
+            <div className={styles.mockFrame} aria-hidden>
+              <div className={styles.mockSide}>
+                <span className={styles.mockCat}>Physics 201</span>
+                <span className={styles.mockOn}># lecture-4</span>
+                <span># problem-sets</span>
+                <span className={styles.mockCat}>Daily</span>
+                <span># today</span>
+              </div>
+              <div className={styles.mockMain}>
+                <div className={styles.cell}>
+                  <time>9:02</time>
+                  <p>Pick coordinates q, write L = T &minus; V.</p>
+                </div>
+                <div className={styles.cell}>
+                  <time>9:14</time>
+                  <p>Pendulum: same equation as Newton, no forces drawn.</p>
+                </div>
+                <div className={styles.cell}>
+                  <time>9:31</time>
+                  <p>Ask: why stationary and not minimum?</p>
+                </div>
+                <div className={styles.composer}>Write a note&hellip;</div>
+              </div>
+            </div>
+            <figcaption>Design preview of 0.3, not a screenshot</figcaption>
+          </figure>
+        </section>
+
+        <section id="install" className={`${styles.wrap} ${styles.section}`} aria-labelledby="install-title">
           <h2 id="install-title" className={styles.title}>
             Install
           </h2>
           <p className={styles.lede}>
-            Windows installer, Linux AppImage and .deb on <a href={releases}>GitHub Releases</a>
+            The Windows installer and Linux packages are on <a href={releases}>GitHub Releases</a>. To build from
+            source you need Node.js 22 and Rust (<a href={doc("getting-started.md")}>all prerequisites</a>).
           </p>
-          <div className={styles.fromSource}>
-            <div>
-              <h3>Or build from source</h3>
-              <p>
-                Needs Node.js 22 and Rust. <a href={doc("getting-started.md")}>All prerequisites</a>
-              </p>
-            </div>
-            <div className={styles.terminals}>
-              <Terminal label="clone commands" lines={["git clone https://github.com/artemiui/narra.git", "cd narra"]} />
-              <Terminal label="Windows install command" lines={["./scripts/install.ps1"]} />
-              <Terminal label="Linux install command" lines={["sh scripts/install.sh"]} />
-            </div>
+          <div className={styles.terminals}>
+            <Terminal label="clone commands" lines={["git clone https://github.com/artemiui/narra.git", "cd narra"]} />
+            <Terminal label="Windows install command" lines={["./scripts/install.ps1"]} />
+            <Terminal label="Linux install command" lines={["sh scripts/install.sh"]} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className={`${styles.ditherField} ${styles.dark} ${styles.closing}`} aria-labelledby="close-title">
-        <div className={styles.wrap}>
-          <Seed size={128} />
+        <section className={`${styles.wrap} ${styles.closing}`} aria-labelledby="close-title">
+          <Image src="/narra/narra-icon.svg" alt="" width={72} height={72} />
           <h2 id="close-title" className={styles.title}>
-            Open source under MIT
+            Start writing
           </h2>
           <div className={styles.actions}>
-            <a className={styles.button} href={repo}>
-              View on GitHub
-            </a>
-            <a className={styles.ghost} href={doc("user-guide.md")}>
-              <span>User guide</span>
-              <Arrow />
+            <Download />
+            <a className={styles.secondary} href={doc("user-guide.md")}>
+              User guide <Arrow />
             </a>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <footer className={`${styles.dark}`}>
-        <div className={`${styles.wrap} ${styles.footer}`}>
-          <span>Narra</span>
-          <Link href="/">artemiui</Link>
+      <footer className={styles.footer}>
+        <div className={styles.wrap}>
+          <h2 className={styles.sourcesTitle}>Sources</h2>
+          <ol className={styles.sources}>
+            <li id="source-1">
+              Private working set of Narra 0.2.1&rsquo;s own process, the figure its title-bar monitor shows, read as
+              Task Manager does on Windows 11, 10 seconds after opening a 9-note workspace. The WebView2 renderer runs
+              in separate processes; the monitor lists them on hover.
+            </li>
+            <li id="source-2">
+              Size of <code className={styles.code}>Narra_0.2.1_x64-setup.exe</code> on{" "}
+              <a href={`${repo}/releases/tag/v0.2.1`}>the v0.2.1 release</a> (5,712,456 bytes). The Linux .deb is 9.1 MB.
+            </li>
+            <li id="source-3">
+              <code className={styles.code}>bench_large_workspace</code> in the Narra repository: a generated
+              5,000-note (10 MB) workspace, release build. Searching every note takes under 20 ms.
+            </li>
+          </ol>
+          <div className={styles.footRow}>
+            <span>Narra, open source under MIT</span>
+            <nav aria-label="Footer">
+              <a href={repo}>GitHub</a>
+              <a href={doc("user-guide.md")}>User guide</a>
+              <Link href="/">artemiui</Link>
+            </nav>
+          </div>
         </div>
       </footer>
     </div>
