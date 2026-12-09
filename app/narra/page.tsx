@@ -7,7 +7,7 @@ import styles from "./narra.module.css";
 
 const repo = "https://github.com/artemiui/narra";
 const releases = `${repo}/releases/latest`;
-const doc = (file: string) => `${repo}/blob/v0.1.0/docs/${file}`;
+const doc = (file: string) => `${repo}/blob/v0.2.0/docs/${file}`;
 
 // The Seed on its 32 × 32 grid, from brand/narra-icon.svg in the Narra repository.
 const seed =
@@ -272,14 +272,14 @@ export default function NarraPage() {
             </article>
           </div>
           <section className={styles.next} aria-labelledby="next-title">
-            <h3 id="next-title">In the next release</h3>
+            <h3 id="next-title">New in 0.2.0</h3>
             <dl>
               <dt>Later</dt>
-              <dd>
-                A sidebar queue for reels, videos and articles. Paste a link to save it as a card.
-              </dd>
+              <dd>Boards for reels, videos, articles and images. Copy one, press Ctrl+V.</dd>
               <dt>Dark theme</dt>
               <dd>Near-black surfaces and hairline borders</dd>
+              <dt>Updates</dt>
+              <dd>Narra updates itself from here on</dd>
             </dl>
           </section>
         </div>
