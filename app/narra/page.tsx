@@ -280,8 +280,6 @@ export default function NarraPage() {
               </dd>
               <dt>Dark theme</dt>
               <dd>Near-black surfaces and hairline borders</dd>
-              <dt>New app icon</dt>
-              <dd>A redrawn Seed</dd>
             </dl>
           </section>
         </div>
