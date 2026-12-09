@@ -19,7 +19,6 @@
   color: var(--ink);
 }
 .light ::selection,
-.window ::selection,
 .vignette ::selection {
   background: var(--ink);
   color: var(--paper);
@@ -246,13 +245,7 @@
   color: var(--ink);
 }
 
-/* The Narra window, drawn in one-bit chrome; it draws in row by row once. */
-.window {
-  border: 2px solid var(--paper);
-  background: var(--paper);
-  color: var(--ink);
-  animation: boot 640ms steps(16) 120ms both;
-}
+/* One-bit window chrome; the hero screenshot draws in row by row once. */
 @keyframes boot {
   from {
     clip-path: inset(0 0 100% 0);
@@ -286,50 +279,6 @@
   border: 2px solid var(--ink);
   background: var(--paper);
 }
-.body {
-  display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  min-height: 432px;
-}
-.side {
-  border-right: 2px solid var(--ink);
-  padding: 12px 0;
-  font-size: 13.5px;
-}
-.side p {
-  margin: 0 12px 8px;
-  font-family: var(--font-pixel), sans-serif;
-  font-size: 16px;
-}
-.side ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.side li {
-  padding: 4px 12px 4px calc(12px + var(--depth, 0) * 16px);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.side li.current {
-  background: var(--ink);
-  color: var(--paper);
-}
-.note {
-  position: relative;
-  padding: 24px 28px;
-  font-size: 15px;
-  line-height: 1.55;
-}
-.note h3 {
-  margin: 0 0 10px;
-  font-size: 22px;
-  line-height: 1.2;
-}
-.note p {
-  margin: 0 0 8px;
-}
 .math {
   margin: 4px 0 12px;
   overflow-x: auto;
@@ -339,104 +288,12 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
-.backlinks {
-  margin-top: 16px;
-  padding-top: 10px;
-  border-top: 1px solid var(--ink);
-  font-size: 13px;
-}
-.caption {
-  margin: 12px 0 0;
-  font-size: 13px;
-}
-
-/* Finder overlay inside the window: the signature interaction. */
-.finder {
-  position: absolute;
-  inset: auto 16px 16px;
-  z-index: 1;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-}
-.finder::after {
-  content: "";
-  position: absolute;
-  inset: 6px -8px -8px 6px;
-  z-index: -1;
-  background-image: var(--dither-50);
-  background-size: 2px 2px;
-  image-rendering: pixelated;
-}
-/* Children sit above the dithered shadow layer, which paints over the finder's own background. */
-.finder > * {
-  position: relative;
-  background: var(--paper);
-}
-.finder label {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
-  border-bottom: 2px solid var(--ink);
-}
-.finder input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--ink);
-  font: 500 15px var(--font-manrope), sans-serif;
-}
-.finder input::placeholder {
-  color: var(--ink);
-  opacity: 1;
-}
 .kbd {
   padding: 1px 6px;
   border: 1px solid currentColor;
   font: 600 12px/1.4 var(--font-manrope), sans-serif;
   white-space: nowrap;
 }
-.results {
-  max-height: 228px;
-  margin: 0;
-  padding: 4px;
-  overflow-y: auto;
-  list-style: none;
-}
-.results button {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 6px 8px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: 500 14px var(--font-manrope), sans-serif;
-  text-align: left;
-  cursor: pointer;
-}
-.results button small {
-  font-size: 12px;
-  white-space: nowrap;
-}
-.results mark {
-  background: none;
-  color: inherit;
-  font-weight: 600;
-  text-decoration: underline;
-}
-.results [aria-selected="true"] button {
-  background: var(--ink);
-  color: var(--paper);
-}
-.none {
-  padding: 8px;
-  font-size: 14px;
-}
-
 /* Real screenshots, framed like every window on the page. */
 .shot,
 .shotWide {
@@ -454,10 +311,6 @@
 }
 .shotWide {
   margin-top: 56px;
-}
-.feature h3,
-.steps h3 {
-  font-weight: 600;
 }
 
 /* Sections */
@@ -496,12 +349,6 @@
   font-weight: 600;
   line-height: 1.3;
 }
-.row dt span {
-  display: block;
-  margin-top: 4px;
-  font-size: 15px;
-  font-weight: 500;
-}
 .row dd {
   margin: 0;
   font-family: var(--font-pixel), sans-serif;
@@ -538,6 +385,7 @@
 .feature h3 {
   margin: 0;
   font-size: 22px;
+  font-weight: 600;
   line-height: 1.2;
 }
 .feature p {
@@ -614,7 +462,7 @@
 .keys {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 9px 14px;
+  gap: 8px 12px;
   align-items: center;
   margin: 0;
 }
@@ -626,46 +474,16 @@
   margin: 0;
 }
 
-/* Install: a numbered procedure, one action per step. */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  margin: 56px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-.steps li {
-  counter-increment: step;
-  padding-top: 18px;
-  border-top: 2px solid var(--ink);
-}
-.steps li::before {
-  content: counter(step);
-  display: block;
-  margin-bottom: 12px;
-  font-family: var(--font-pixel), sans-serif;
-  font-size: 40px;
-  line-height: 1;
-}
-.steps h3 {
-  margin: 0 0 6px;
-  font-size: 19px;
-}
-.steps p {
-  margin: 0;
-}
 .fromSource {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 32px;
-  margin-top: 72px;
+  margin-top: 56px;
   padding-top: 40px;
   border-top: 1px solid var(--ink);
 }
 .fromSource h3 {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
   font-size: 22px;
 }
 .fromSource p {
@@ -728,9 +546,6 @@
 .closing .sprite {
   margin: 0 auto 36px;
 }
-.closing .lede {
-  margin-inline: auto;
-}
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -774,8 +589,7 @@
     padding-top: 24px;
   }
   .grid,
-  .fromSource,
-  .steps {
+  .fromSource {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -783,20 +597,8 @@
   .nav a:not(:last-child) {
     display: none;
   }
-  .body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .side {
-    display: none;
-  }
-  .note h3 {
-    font-size: 18px;
-  }
-  .finder {
-    inset: 92px 10px auto;
-  }
   .feature {
-    padding: 22px;
+    padding: 24px;
   }
   .section {
     padding-block: 80px;
@@ -816,21 +618,8 @@
     font-size: 32px;
     line-height: 40px;
   }
-  .body {
-    min-height: 0;
-  }
-  /* On phones the finder joins the flow under the first equation instead of overlaying lines. */
-  .finder {
-    position: relative;
-    inset: auto;
-    margin: 16px 0 8px;
-  }
-  .noteMore {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .window,
   .shot img {
     animation: none;
   }
