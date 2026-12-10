@@ -5,16 +5,21 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 /*
  * Full-viewport sky for /gf. One WebGL2 canvas draws:
  *   1. the Heart Nebula (IC 1805), drifting, beating, bending around the pointer
- *   2. stardust that lifts off the red filaments and settles into the portrait
- *   3. the sharp portrait, feathered so it melts back into the nebula
+ *   2. square tiles: the heart breaks into pixels, which travel together into a mosaic of her
+ *   3. the mosaic sharpening into the portrait, feathered so it melts back into the nebula
  * Scroll position inside `heroRef` drives the whole thing, so it runs both ways.
  */
 
-export const NEBULA_SRC = "/gf-heart-nebula.jpg"; // Giuseppe Donatiello, CC0 (Wikimedia Commons)
+export const NEBULA_SRC = "/gf-heart-nebula.jpg"; // Patricebaumelle, CC0 (Wikimedia Commons), rotated upright
 export const PORTRAIT_SRC = "/gf-sophia.jpg";
 
 /** Where the heart sits inside the nebula photo, as fractions of its size. */
-const HEART = { cx: 0.55, cy: 0.575, w: 0.43, h: 0.72 };
+const HEART = { cx: 0.45, cy: 0.595, w: 0.46, h: 0.66 };
+
+/** Mosaic columns across the portrait (rows follow its 4:3 shape). Fewer = bigger pixels. */
+const COLS = { wide: 72, narrow: 48 };
+/** Grid the heart is pixelated on, in columns across the whole nebula image. */
+const NEB_COLS = { wide: 120, narrow: 96 };
 
 type Props = {
   heroRef: RefObject<HTMLElement | null>;
@@ -54,7 +59,17 @@ uniform sampler2D uPhoTex;
 uniform vec2 uPointer;
 uniform float uForce;
 uniform float uDpr;
+uniform float uCols;
+uniform float uPlain;     // 1 = reduced motion: a straight crossfade, no mosaic
 out vec4 outColor;
+
+// The portrait quantised to n columns of square pixels, averaged by the mip chain.
+vec4 mosaic(vec2 uv, float n) {
+  vec2 grid = vec2(n, n * uPho.w / uPho.z);
+  vec2 centre = (floor(uv * grid) + 0.5) / grid;
+  float lod = log2(max(1.0, float(textureSize(uPhoTex, 0).x) / n));
+  return vec4(textureLod(uPhoTex, centre, lod).rgb, portraitMask(centre));
+}
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -79,79 +94,88 @@ void main() {
   float t = mod(uTime, 2.4);
   float beat = exp(-pow((t - 0.15) * 9.0, 2.0)) + 0.6 * exp(-pow((t - 0.48) * 9.0, 2.0));
 
-  vec2 drift = vec2(sin(uTime * 0.07 + bent.y * 0.004), cos(uTime * 0.05 + bent.x * 0.003)) * 5.0;
-  float zoom = 1.0 + 0.008 * beat + 0.015 * sin(uTime * 0.06) + uQ * 0.22;
-  vec2 nuv = (bent + drift - uNeb.xy) / (uNeb.zw * zoom) + vec2(${HEART.cx}, ${HEART.cy});
+  float zoom = 1.0 + 0.006 * beat + uQ * 0.12;
+  vec2 nuv = (bent - uNeb.xy) / (uNeb.zw * zoom) + vec2(${HEART.cx}, ${HEART.cy});
   vec3 col = texture(uNebTex, nuv).rgb;
+  vec2 rim = smoothstep(vec2(0.0), vec2(0.06), nuv) * smoothstep(vec2(0.0), vec2(0.06), 1.0 - nuv);
+  col = mix(vec3(22.0, 19.0, 19.0) / 255.0, col, rim.x * rim.y);
 
-  float heart = exp(-dot((nuv - vec2(${HEART.cx}, ${HEART.cy})) * vec2(3.2, 2.1), (nuv - vec2(${HEART.cx}, ${HEART.cy})) * vec2(3.2, 2.1)));
-  col *= mix(0.55, 1.08, heart) + 0.16 * beat * heart;
-  col *= 1.0 - 0.55 * smoothstep(0.05, 0.7, uQ);
-  col += vec3(0.9, 0.85, 1.0) * (stars(px + uTime * 1.5, 46.0, 0.12) + stars(px - uTime * 0.7, 83.0, 0.18)) * 0.55;
+  vec2 hd = (nuv - vec2(${HEART.cx}, ${HEART.cy})) * vec2(3.0, 2.2);
+  float heart = exp(-dot(hd, hd));
+  col *= 1.08 + 0.1 * beat * heart;
+  col *= 1.0 - 0.62 * smoothstep(0.05, 0.6, uQ);
+  col += vec3(0.85, 0.88, 1.0) * stars(px, 71.0, 0.1) * 0.4;
 
-  // the portrait, sharp
+  // her: a mosaic that matches the tiles, then halves its pixel size until it is the photo
   vec2 puv = (bent - uPho.xy) / uPho.zw + 0.5;
   if (puv.x > 0.0 && puv.x < 1.0 && puv.y > 0.0 && puv.y < 1.0) {
-    float a = portraitMask(puv) * smoothstep(0.8, 1.0, uQ) * mix(1.0, 0.16, uAway);
-    col = mix(col, texture(uPhoTex, puv).rgb, a);
+    vec4 sharp = vec4(texture(uPhoTex, puv).rgb, portraitMask(puv));
+    float k = clamp((uQ - 0.83) / 0.13, 0.0, 1.0) * 4.0;
+    float step0 = floor(k);
+    vec4 blocks = mix(
+      mosaic(puv, uCols * exp2(step0)),
+      mosaic(puv, uCols * exp2(min(step0 + 1.0, 4.0))),
+      smoothstep(0.65, 1.0, fract(k))
+    );
+    vec4 her = mix(blocks, sharp, smoothstep(0.95, 0.99, uQ));
+    float show = smoothstep(0.76, 0.80, uQ);
+    her = mix(her, sharp, uPlain);
+    show = mix(show, smoothstep(0.3, 0.7, uQ), uPlain);
+    col = mix(col, her.rgb, her.a * show * mix(1.0, 0.16, uAway));
   }
 
   col *= mix(1.0, 0.55, uAway) * mix(1.0, 0.68, uQuiet);
-  col += vec3(1.0, 0.45, 0.6) * f * 0.07;
   outColor = vec4(col, 1.0);
 }
 `;
 
-const DUST_VS = `${COMMON}
+const TILE_VS = `${COMMON}
 in vec2 aStart;      // uv in nebula
 in vec2 aUv;         // uv in portrait
 in vec3 aStartColor;
 in vec3 aEndColor;
-in vec4 aSeed;
+in vec2 aSeed;       // x: departure delay by distance from her face, y: random
 uniform vec2 uPointer;
 uniform float uForce;
 uniform float uDpr;
-uniform float uCell;
+uniform float uCell;     // mosaic pixel, css px
+uniform float uNebCell;  // pixelated-heart pixel, css px
 out vec4 vColor;
 
 void main() {
-  float t = clamp((uQ - aSeed.x * 0.38) / 0.62, 0.0, 1.0);
+  float t = clamp((uQ - 0.14 - aSeed.x * 0.28) / 0.34, 0.0, 1.0);
   float e = t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
   float lift = sin(3.14159265 * e);
 
-  float zoom = 1.0 + uQ * 0.22;
+  float zoom = 1.0 + uQ * 0.12;
   vec2 from = uNeb.xy + (aStart - vec2(${HEART.cx}, ${HEART.cy})) * uNeb.zw * zoom;
   vec2 to = uPho.xy + (aUv - 0.5) * uPho.zw;
-  vec2 pos = mix(from, to, e);
-
-  vec2 rel = pos - uRes * 0.5;
-  float ang = lift * (0.7 + aSeed.y * 0.9);
-  rel = mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * rel * (1.0 + lift * 0.45 * (aSeed.z - 0.35));
-  pos = uRes * 0.5 + rel;
-  pos += lift * 14.0 * vec2(sin(uTime * 1.3 + aSeed.w * 40.0), cos(uTime * 1.1 + aSeed.y * 40.0));
+  // one shared arc, so the whole field turns together instead of scattering
+  vec2 path = to - from;
+  vec2 pos = mix(from, to, e) + vec2(-path.y, path.x) * lift * 0.18;
 
   vec2 d = pos - uPointer;
   float len = max(length(d), 0.001);
-  pos += d / len * exp(-len * len / 9000.0) * uForce * 55.0;
+  pos += d / len * exp(-len * len / 8000.0) * uForce * 22.0 * (1.0 - smoothstep(0.7, 0.8, uQ));
 
   gl_Position = vec4(pos.x / uRes.x * 2.0 - 1.0, 1.0 - pos.y / uRes.y * 2.0, 0.0, 1.0);
-  gl_PointSize = mix(1.5 + aSeed.w * 2.6, uCell * 1.7, smoothstep(0.55, 1.0, e)) * uDpr;
+  float size = mix(uNebCell * zoom, uCell, e) * (1.0 - 0.18 * lift);
+  gl_PointSize = size * uDpr + 0.75;
 
-  float alpha = smoothstep(aSeed.x * 0.12, aSeed.x * 0.12 + 0.1, uQ)
-              * (1.0 - smoothstep(0.9, 1.0, uQ))
-              * mix(0.9, portraitMask(aUv), smoothstep(0.5, 1.0, e));
-  vec3 c = mix(aStartColor, aEndColor, smoothstep(0.35, 0.92, e));
-  vColor = vec4(c * (1.0 + lift * 0.35), alpha);
+  float appear = smoothstep(aSeed.y * 0.09, aSeed.y * 0.09 + 0.05, uQ);
+  float alpha = appear
+              * (1.0 - smoothstep(0.80, 0.83, uQ))
+              * mix(smoothstep(0.1, 0.3, dot(aStartColor, vec3(0.6, 0.3, 0.1))), portraitMask(aUv), smoothstep(0.0, 0.85, e));
+  vColor = vec4(mix(aStartColor, aEndColor, smoothstep(0.25, 0.8, e)), alpha);
 }
 `;
 
-const DUST_FS = /* glsl */ `#version 300 es
+const TILE_FS = /* glsl */ `#version 300 es
 precision highp float;
 in vec4 vColor;
 out vec4 outColor;
 void main() {
-  float a = vColor.a * smoothstep(0.5, 0.28, length(gl_PointCoord - 0.5));
-  outColor = vec4(vColor.rgb * a, a);
+  outColor = vec4(vColor.rgb * vColor.a, vColor.a);
 }
 `;
 
@@ -179,55 +203,67 @@ function pixels(img: HTMLImageElement, w: number, h: number) {
   return ctx.getImageData(0, 0, w, h).data;
 }
 
-/** One particle per portrait cell; each starts on a bright red part of the heart. */
-function buildDust(neb: HTMLImageElement, pho: HTMLImageElement, cols: number) {
+/** Average colour of every cell of a cols × rows grid laid over the image. */
+function cells(img: HTMLImageElement, cols: number, rows: number) {
+  const SUB = 6;
+  const px = pixels(img, cols * SUB, rows * SUB);
+  const out = new Float32Array(cols * rows * 3);
+  for (let y = 0; y < rows * SUB; y++) {
+    for (let x = 0; x < cols * SUB; x++) {
+      const from = (y * cols * SUB + x) * 4;
+      const to = (Math.floor(y / SUB) * cols + Math.floor(x / SUB)) * 3;
+      for (let c = 0; c < 3; c++) out[to + c] += px[from + c] / (255 * SUB * SUB);
+    }
+  }
+  return out;
+}
+
+/**
+ * One tile per portrait cell. Each starts as a pixel of the heart (the brightest
+ * cells of a grid over the nebula), paired left-to-right and top-to-bottom so
+ * neighbours stay neighbours in flight.
+ */
+function buildTiles(neb: HTMLImageElement, pho: HTMLImageElement, cols: number, nebCols: number) {
   const rows = Math.round((cols * pho.height) / pho.width);
   const count = cols * rows;
-  const end = pixels(pho, cols, rows);
+  const end = cells(pho, cols, rows);
 
-  const nw = 480;
-  const nh = Math.round((nw * neb.height) / neb.width);
-  const np = pixels(neb, nw, nh);
-  const cdf = new Float64Array(nw * nh);
-  let total = 0;
-  for (let i = 0; i < nw * nh; i++) {
-    const dx = ((i % nw) / nw - HEART.cx) / (HEART.w * 0.6);
-    const dy = (Math.floor(i / nw) / nh - HEART.cy) / (HEART.h * 0.6);
-    const red = Math.max(0, np[i * 4] - (np[i * 4 + 1] + np[i * 4 + 2]) / 2 - 18);
-    if (dx * dx + dy * dy < 1) total += red * red;
-    cdf[i] = total;
-  }
+  const nebRows = Math.round((nebCols * neb.height) / neb.width);
+  const start = cells(neb, nebCols, nebRows);
+  const lit = Array.from({ length: nebCols * nebRows }, (_, i) => {
+    const x = ((i % nebCols) + 0.5) / nebCols;
+    const y = (Math.floor(i / nebCols) + 0.5) / nebRows;
+    const inside = Math.hypot((x - HEART.cx) / (HEART.w * 0.62), (y - HEART.cy) / (HEART.h * 0.62)) < 1;
+    const [r, g, b] = start.subarray(i * 3, i * 3 + 3);
+    return { i, x, y, light: inside ? r * 0.6 + g * 0.3 + b * 0.1 : -1 };
+  })
+    .sort((a, b) => b.light - a.light)
+    .slice(0, count)
+    .sort((a, b) => a.x - b.x || a.y - b.y);
 
-  const STRIDE = 14; // start.xy, uv.xy, startColor.rgb, endColor.rgb, seed.xyzw
+  const STRIDE = 12; // start.xy, uv.xy, startColor.rgb, endColor.rgb, seed.xy
   const data = new Float32Array(count * STRIDE);
-  for (let i = 0; i < count; i++) {
-    const r = Math.random() * total;
-    let lo = 0;
-    let hi = cdf.length - 1;
-    while (lo < hi) {
-      const mid = (lo + hi) >> 1;
-      if (cdf[mid] < r) lo = mid + 1;
-      else hi = mid;
-    }
-    data.set(
-      [
-        ((lo % nw) + Math.random()) / nw,
-        (Math.floor(lo / nw) + Math.random()) / nh,
-        ((i % cols) + 0.5) / cols,
-        (Math.floor(i / cols) + 0.5) / rows,
-        Math.min(1, (np[lo * 4] / 255) * 1.35),
-        Math.min(1, (np[lo * 4 + 1] / 255) * 1.35),
-        Math.min(1, (np[lo * 4 + 2] / 255) * 1.35),
-        end[i * 4] / 255,
-        end[i * 4 + 1] / 255,
-        end[i * 4 + 2] / 255,
-        Math.random(),
-        Math.random(),
-        Math.random(),
-        Math.random(),
-      ],
-      i * STRIDE,
-    );
+  for (let col = 0; col < cols; col++) {
+    const column = lit.slice(col * rows, (col + 1) * rows).sort((a, b) => a.y - b.y);
+    column.forEach((from, row) => {
+      const i = row * cols + col;
+      const u = (col + 0.5) / cols;
+      const v = (row + 0.5) / rows;
+      const nearFace = Math.min(1, Math.hypot((u - 0.48) * 1.33, v - 0.43) / 0.8);
+      data.set(
+        [
+          from.x,
+          from.y,
+          u,
+          v,
+          ...Array.from(start.subarray(from.i * 3, from.i * 3 + 3), (c) => Math.min(1, c * 1.12)),
+          ...end.subarray(i * 3, i * 3 + 3),
+          nearFace * 0.95 + Math.random() * 0.05,
+          Math.random(),
+        ],
+        i * STRIDE,
+      );
+    });
   }
   return { data, count, stride: STRIDE };
 }
@@ -299,8 +335,11 @@ export default function NebulaSky({ heroRef, unlocked, onProgress }: Props) {
       if (dead || !gl) return;
 
       const sky = program(gl, QUAD_VS, SKY_FS);
-      const dust = program(gl, DUST_VS, DUST_FS);
-      const { data, count, stride } = buildDust(neb, pho, window.innerWidth < 700 ? 150 : 250);
+      const dust = program(gl, TILE_VS, TILE_FS);
+      const size = window.innerWidth < 700 ? "narrow" : "wide";
+      const cols = COLS[size];
+      const nebCols = NEB_COLS[size];
+      const { data, count, stride } = buildTiles(neb, pho, cols, nebCols);
 
       [neb, pho].forEach((img, unit) => {
         gl.activeTexture(gl.TEXTURE0 + unit);
@@ -308,7 +347,7 @@ export default function NebulaSky({ heroRef, unlocked, onProgress }: Props) {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
         gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-        const wrap = unit === 0 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE;
+        const wrap = gl.CLAMP_TO_EDGE;
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
       });
@@ -324,7 +363,7 @@ export default function NebulaSky({ heroRef, unlocked, onProgress }: Props) {
         ["aUv", 2],
         ["aStartColor", 3],
         ["aEndColor", 3],
-        ["aSeed", 4],
+        ["aSeed", 2],
       ] as const) {
         const loc = gl.getAttribLocation(dust, name);
         gl.enableVertexAttribArray(loc);
@@ -332,7 +371,7 @@ export default function NebulaSky({ heroRef, unlocked, onProgress }: Props) {
         offset += size;
       }
 
-      const names = ["uRes", "uTime", "uNeb", "uPho", "uQ", "uAway", "uQuiet", "uPointer", "uForce", "uDpr", "uCell", "uNebTex", "uPhoTex"];
+      const names = ["uRes", "uTime", "uNeb", "uPho", "uQ", "uAway", "uQuiet", "uPointer", "uForce", "uDpr", "uCell", "uNebCell", "uCols", "uPlain", "uNebTex", "uPhoTex"];
       const locate = (p: WebGLProgram) =>
         Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(p, n)]));
       const su = locate(sky);
@@ -371,7 +410,7 @@ export default function NebulaSky({ heroRef, unlocked, onProgress }: Props) {
           gl.uniform1f(u.uTime, reduced ? 0 : (now - start) / 1000);
           gl.uniform4f(u.uNeb, w / 2, h / 2, neb.width * ns, neb.height * ns);
           gl.uniform4f(u.uPho, w / 2, h / 2, pho.width * ps, pho.height * ps);
-          gl.uniform1f(u.uQ, reduced ? smooth(0.3, 0.7, q) : q);
+          gl.uniform1f(u.uQ, q);
           gl.uniform1f(u.uAway, away);
           gl.uniform1f(u.uQuiet, quiet);
           gl.uniform2f(u.uPointer, pointer.x, pointer.y);
@@ -385,15 +424,18 @@ export default function NebulaSky({ heroRef, unlocked, onProgress }: Props) {
         set(su);
         gl.uniform1i(su.uNebTex, 0);
         gl.uniform1i(su.uPhoTex, 1);
+        gl.uniform1f(su.uCols, cols);
+        gl.uniform1f(su.uPlain, reduced ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
-        if (!reduced && q > 0.001 && q < 0.999) {
+        if (!reduced && q > 0.001 && q < 0.84) {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
           gl.useProgram(dust);
           gl.bindVertexArray(dustVao);
           set(du);
-          gl.uniform1f(du.uCell, (pho.width * ps) / (window.innerWidth < 700 ? 150 : 250));
+          gl.uniform1f(du.uCell, (pho.width * ps) / cols);
+          gl.uniform1f(du.uNebCell, (neb.width * ns) / nebCols);
           gl.drawArrays(gl.POINTS, 0, count);
         }
 
