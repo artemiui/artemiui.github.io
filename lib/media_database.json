@@ -2016,6 +2016,12 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co7bgm.jpg"
   },
   {
+    "title": "Man in the High Castle S3",
+    "type": "movie",
+    "completed": "12-12-2026",
+    "cover_link": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.justwatch.com%2Fposter%2F306426849%2Fs718%2Fseason-3.jpg&f=1&nofb=1&ipt=5cf4ca0505827957edde4da7b7d08faa653ed35a0ba532b50ee86ae055398d59&ipo=images"
+  },
+  {
     "title": "MAPFRIEND",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co5sin.jpg"
@@ -2439,6 +2445,13 @@
     "title": "Pet Society",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/co48zq.jpg"
+  },
+  {
+    "title": "Picnic",
+    "type": "movie",
+    "rating": "4.5",
+    "completed": "12-04-2023",
+    "cover_link": "https://upload.wikimedia.org/wikipedia/en/0/0a/Picnic_dvd_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
   },
   {
     "title": "Plastic Memories",
