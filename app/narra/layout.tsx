@@ -30,7 +30,7 @@ const images = [
 ];
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   icons: { icon: "/narra/narra-icon.svg" },
   alternates: { canonical: url },
