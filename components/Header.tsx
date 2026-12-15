@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
-import { ASCII_NAME } from "@/lib/asciiName";
 
 export default function Header() {
   const pathname = usePathname();
@@ -31,15 +31,23 @@ export default function Header() {
         <ThemeToggle />
       </div>
 
-      <h1 className="text-black dark:text-white">
+      <h1 data-ascii-name className="w-fit">
         <span className="sr-only">artemio</span>
-        <pre
-          aria-hidden="true"
-          data-ascii-name
-          className="m-0 w-max max-w-full overflow-visible font-mono text-[10px] min-[400px]:text-[11px] sm:text-[13px] leading-[1.2] whitespace-pre select-none"
-        >
-          {ASCII_NAME}
-        </pre>
+        <picture className="block w-20 sm:w-24 dark:invert">
+          <source
+            media="(prefers-reduced-motion: reduce)"
+            srcSet="/videos/mascot-poster.png"
+          />
+          <Image
+            src="/videos/mascot.webp"
+            alt=""
+            width={360}
+            height={360}
+            unoptimized
+            loading="eager"
+            className="block h-auto w-full"
+          />
+        </picture>
       </h1>
       <nav className="w-full flex flex-wrap items-center justify-start gap-x-3 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-mono leading-relaxed">
         <Link
