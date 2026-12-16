@@ -11,6 +11,12 @@
         ],
         "createdAt": "2026-11-16T10:20:19.781Z",
         "reason": "Claude triage: L100 is the .prose blockquote left rule (conventional quotation typography, from commit f8d8896), not a card accent"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-16T14:46:50.795Z",
+        "reason": "project skill paper-to-interactive mandates Inter and Space Mono to match the site; user asked for the STAT114 article style"
       }
     ]
   }
