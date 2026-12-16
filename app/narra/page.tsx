@@ -138,9 +138,9 @@ export default function NarraPage() {
           />
           <p className={styles.eyebrow}>Narra 0.3 for Windows and Linux</p>
           <h1 id="headline" className={styles.headline}>
-            Write it down
+            Biter-sized notetaking
             <br />
-            before it&rsquo;s gone
+            designed for your thoughts
           </h1>
           <p className={styles.pitch}>
             A small, quiet notes app. Press <Keys keys={["Ctrl", "N"]} /> and type. Short notes, kept as plain files you
