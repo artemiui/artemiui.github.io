@@ -407,33 +407,6 @@ export const devProjects: DevProject[] = [
     sourceUrl: "https://github.com/artemiui/godle-logic-game",
   },
   {
-    id: "pjdsc26",
-    title: "Philippine Junior Data Science Challenge 2026",
-    summary: "Competition website",
-    context: "UP Data Science Society",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    description:
-      "I designed and built the official competition website with the Next.js App Router. Dedicated pages organize the primer, milestone timeline, dataset catalogue, and workshop programme so teams can reach each resource directly.\n\nA canvas-rendered background carries the visual identity, and a client-side countdown tracks upcoming deadlines. The homepage brings the current competition phase and workshop updates together with links to the detailed resources.",
-    gallery: [
-      {
-        src: "/images/pjdsc26-preview-1.png",
-        title: "Homepage",
-        description: "Introduces the public health challenge and links to the primer and dataset catalogue.",
-      },
-      {
-        src: "/images/pjdsc26-preview-2.png",
-        title: "Dataset catalogue",
-        description: "Teams filter open datasets by topic and review their sources, coverage periods, and geographic scope.",
-      },
-      {
-        src: "/images/pjdsc26-preview-3.png",
-        title: "Workshop programme",
-        description: "Schedule, venue, online session details, and materials in one place.",
-      },
-    ],
-    liveUrl: "https://pjdsc26-website.vercel.app",
-  },
-  {
     id: "narra",
     title: "Narra",
     summary: "Fast Markdown and LaTeX notes app for Windows and Linux",
@@ -441,6 +414,7 @@ export const devProjects: DevProject[] = [
     stack: ["Tauri", "Rust", "TypeScript", "CodeMirror"],
     description:
       "Narra is a keyboard-native notes app for Markdown and LaTeX. Open a folder of plain .md files as a workspace: a sidebar lists the notes, Ctrl+O finds one by name, and notes swap in place with back and forward history. [[Wiki links]] autocomplete, every note lists its backlinks, and renaming a note rewrites the links that point to it. Ctrl+Shift+F searches the text of every note.\n\nA Rust backend owns the index and watches the folder, so queries come back before the next keystroke: on a generated workspace of 5,000 notes, finding a note takes about 2 ms and searching every note under 20 ms. KaTeX math renders inline as you write, pasted images land in an attachments folder, and a URL on its own line becomes a preview card that is fetched once and cached. It still works from the terminal: \"narra ~/notes\", \"narra file.md\", or \"narra --wait\" as Git's commit editor.",
+    trailer: { src: "/videos/narra-trailer.mp4", poster: "/images/narra-trailer-poster.jpg" },
     gallery: [
       {
         src: "/narra/narra-finder.png",
@@ -470,6 +444,33 @@ export const devProjects: DevProject[] = [
     ],
     liveUrl: "/narra",
     sourceUrl: "https://github.com/artemiui/narra",
+  },
+  {
+    id: "pjdsc26",
+    title: "Philippine Junior Data Science Challenge 2026",
+    summary: "Competition website",
+    context: "UP Data Science Society",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    description:
+      "I designed and built the official competition website with the Next.js App Router. Dedicated pages organize the primer, milestone timeline, dataset catalogue, and workshop programme so teams can reach each resource directly.\n\nA canvas-rendered background carries the visual identity, and a client-side countdown tracks upcoming deadlines. The homepage brings the current competition phase and workshop updates together with links to the detailed resources.",
+    gallery: [
+      {
+        src: "/images/pjdsc26-preview-1.png",
+        title: "Homepage",
+        description: "Introduces the public health challenge and links to the primer and dataset catalogue.",
+      },
+      {
+        src: "/images/pjdsc26-preview-2.png",
+        title: "Dataset catalogue",
+        description: "Teams filter open datasets by topic and review their sources, coverage periods, and geographic scope.",
+      },
+      {
+        src: "/images/pjdsc26-preview-3.png",
+        title: "Workshop programme",
+        description: "Schedule, venue, online session details, and materials in one place.",
+      },
+    ],
+    liveUrl: "https://pjdsc26-website.vercel.app",
   },
   {
     id: "phi",

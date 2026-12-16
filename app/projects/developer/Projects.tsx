@@ -33,8 +33,8 @@ function Trailer({ project, panel, onOpen }: { project: DevProject; panel: strin
   const toggleSound = () => {
     const el = video.current;
     if (!el) return;
+    if (muted) document.querySelectorAll("video").forEach((v) => (v.muted = true));
     el.muted = !muted;
-    setMuted(!muted);
     if (muted) {
       started.current = true;
       el.play().catch(() => {});
@@ -51,6 +51,7 @@ function Trailer({ project, panel, onOpen }: { project: DevProject; panel: strin
         loop
         playsInline
         preload="metadata"
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)}
         aria-label={`${project.title} trailer`}
         className={frame}
       />
@@ -204,7 +205,7 @@ export default function Projects() {
           <Card
             key={project.id}
             project={project}
-            featured={i === 0}
+            featured={Boolean(project.trailer)}
             onOpen={() =>
               project.gallery && setLightbox({ label: project.title, images: project.gallery, index: 0 })
             }
