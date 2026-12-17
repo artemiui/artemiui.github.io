@@ -119,7 +119,7 @@ function Download() {
         <ul className={styles.menu}>
           <li>
             <a href={releases}>
-              Windows <small>installer, 5.7 MB</small>
+              Windows <small>installer, 6.3 MB</small>
             </a>
           </li>
           <li>
@@ -139,7 +139,7 @@ function Download() {
 // Every figure has an entry in the Sources list at the foot of the page.
 const stats = [
   { value: "~5", unit: "MB", what: "of memory for Narra itself at idle, as its title bar reports it", note: 1 },
-  { value: "5.7", unit: "MB", what: "Windows installer download", note: 2 },
+  { value: "6.3", unit: "MB", what: "Windows installer download", note: 2 },
   { value: "~2", unit: "ms", what: "to find a note by name among 5,000", note: 3 },
 ];
 
@@ -381,8 +381,8 @@ export default function NarraPage() {
               in separate processes; the monitor lists them on hover.
             </li>
             <li id="source-2">
-              Size of <code className={styles.code}>Narra_0.2.1_x64-setup.exe</code> on{" "}
-              <a href={`${repo}/releases/tag/v0.2.1`}>the v0.2.1 release</a> (5,712,456 bytes). The Linux .deb is 9.1 MB.
+              Size of <code className={styles.code}>Narra_0.4.0_x64-setup.exe</code> on{" "}
+              <a href={`${repo}/releases/tag/v0.4.0`}>the v0.4.0 release</a> (6,323,963 bytes). The Linux .deb is 9.6 MB.
             </li>
             <li id="source-3">
               <code className={styles.code}>bench_large_workspace</code> in the Narra repository: a generated

@@ -23,7 +23,7 @@ Fast note-taking is the lead belief: open it, press Ctrl+N, type. Notes are shor
 Numbers the page may use, each with its source in the page's Sources list:
 
 - About 5 MB of memory for Narra's own process at idle: private working set, as its title-bar monitor and Task Manager report it, measured on Narra 0.2.1 (Windows 11, 10 s after opening a 9-note workspace). The WebView2 renderer is separate and must not be folded into this figure.
-- 5.7 MB Windows installer (`Narra_0.2.1_x64-setup.exe`, 5,712,456 bytes); Linux .deb 9.1 MB. Update these with each release (`gh release view <tag> --repo artemiui/narra --json assets`).
+- 6.3 MB Windows installer (`Narra_0.4.0_x64-setup.exe`, 6,323,963 bytes); Linux .deb 9.6 MB. Update these with each release (`gh release view <tag> --repo artemiui/narra --json assets`).
 - About 2 ms to find a note by name among 5,000, under 20 ms to search every note (`bench_large_workspace`, release build).
 
 No launch-time figure exists yet. Do not claim one until it is measured with a stated method.
