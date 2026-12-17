@@ -6,7 +6,7 @@ import styles from "./narra.module.css";
 
 const repo = "https://github.com/artemiui/narra";
 const releases = `${repo}/releases/latest`;
-const doc = (file: string) => `${repo}/blob/v0.3.2/docs/${file}`;
+const doc = (file: string) => `${repo}/blob/v0.4.0/docs/${file}`;
 
 // Screens of the app. To update them, replace the files in public/narra/shots/ and keep the names.
 const shots = {
@@ -19,6 +19,46 @@ const shots = {
     alt: "A Later board in Narra holding saved videos and articles as cards",
   },
 };
+
+// Newest first. Each release is tagged v<version> on GitHub.
+const changelog = [
+  {
+    version: "0.4.0",
+    date: "December 18, 2026",
+    changes: [
+      "New themes, among them Catppuccin, Dracula, Nord, Gruvbox, Solarized, Tokyo Night and Rosé Pine, each with its own accent color.",
+      "With a background image, cells, the title bar, menus and dialogs turn to glass too, in light themes as well as dark.",
+      "Updates moved into Preferences. A new gear beside Trash opens it, with a dot when an update is waiting.",
+    ],
+  },
+  {
+    version: "0.3.2",
+    date: "December 9, 2026",
+    changes: [
+      "Set your own background image, with a dimming control. The sidebar and composer become glass over it.",
+      "The Narra logo now shows in an empty Trash and an empty workspace.",
+    ],
+  },
+  {
+    version: "0.3.1",
+    date: "December 9, 2026",
+    changes: ["Cells blend into the page and are numbered more plainly."],
+  },
+  {
+    version: "0.3.0",
+    date: "December 9, 2026",
+    changes: [
+      "Each note is a stack of cells, with a composer at the bottom.",
+      "Later boards sit beside notes in the sidebar, and deleted items wait in a Trash.",
+      "Inter is the default font, and Narra has a new logo.",
+    ],
+  },
+  {
+    version: "0.2.1",
+    date: "December 9, 2026",
+    changes: ["Switch between workspaces from the sidebar or with Ctrl+Alt+O."],
+  },
+];
 
 function Chevron() {
   return (
@@ -115,7 +155,7 @@ export default function NarraPage() {
           <nav className={styles.nav} aria-label="Narra">
             <a href="#notes">Notes</a>
             <a href="#later">Later</a>
-            <a href="#next">0.3</a>
+            <a href="#changelog">Changelog</a>
             <a href="#install">Install</a>
             <a href={repo}>GitHub</a>
           </nav>
@@ -136,7 +176,7 @@ export default function NarraPage() {
             height={160}
             fetchPriority="high"
           />
-          <p className={styles.eyebrow}>Narra 0.3 for Windows and Linux</p>
+          <p className={styles.eyebrow}>Narra 0.4 for Windows and Linux</p>
           <h1 id="headline" className={styles.headline}>
             Biter-sized notetaking
             <br />
@@ -253,7 +293,7 @@ export default function NarraPage() {
 
         <section id="next" className={`${styles.wrap} ${styles.section}`} aria-labelledby="next-title">
           <h2 id="next-title" className={styles.title}>
-            New in 0.3: notes in cells
+            Notes in cells
           </h2>
           <p className={styles.lede}>
             Each note is a stack of short cells, like a notebook. Folders hold your notes, and a small icon marks a note
@@ -274,9 +314,32 @@ export default function NarraPage() {
               <b>A Trash of its own</b> Deleted cells and notes wait in Trash. Restore them, or delete them for good.
             </li>
             <li>
-              <b>Your own background</b> Set any image behind your notes. The sidebar and composer turn to frosted glass over it.
+              <b>Your own background</b> Set any image behind your notes. Panels turn to frosted glass over it.
             </li>
           </ul>
+        </section>
+
+        <section id="changelog" className={`${styles.wrap} ${styles.section}`} aria-labelledby="changelog-title">
+          <h2 id="changelog-title" className={styles.title}>
+            Changelog
+          </h2>
+          <ol className={styles.log}>
+            {changelog.map((r) => (
+              <li key={r.version}>
+                <div>
+                  <h3>
+                    <a href={`${repo}/releases/tag/v${r.version}`}>{r.version}</a>
+                  </h3>
+                  <p>{r.date}</p>
+                </div>
+                <ul>
+                  {r.changes.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="install" className={`${styles.wrap} ${styles.section}`} aria-labelledby="install-title">

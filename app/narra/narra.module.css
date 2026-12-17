@@ -366,6 +366,40 @@
   line-height: 1.5;
 }
 
+/* Changelog: version and date on the left, what changed on the right. */
+.log {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.log > li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 8px 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+.log h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.log p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.log ul {
+  display: grid;
+  gap: 8px;
+  max-width: 62ch;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  list-style: disc;
+}
+
 /* Code */
 .code,
 .terminal pre {
@@ -551,7 +585,8 @@
     font-size: 18px;
   }
   .points,
-  .quiet {
+  .quiet,
+  .log > li {
     grid-template-columns: 1fr;
   }
   .stat {
