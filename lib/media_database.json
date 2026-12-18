@@ -261,6 +261,13 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/coaauq.jpg"
   },
   {
+    "title": "Avengers: Doomsday",
+    "type": "movie",
+    "rating": "3.5",
+    "completed": "19-12-2026",
+    "cover_link": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic1.tribute.ca%2Fposter%2F660x980%2Favengers-doomsday-291233.jpg&f=1&nofb=1&ipt=41f935ae12003f17ff43528901a078a311a088879bbf01a987e5fbfe80520b33&ipo=images"
+  },
+  {
     "title": "Azur Lane",
     "type": "game",
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/pekj1zf9iydfvwjecrpw.jpg"
@@ -3543,6 +3550,12 @@
     "cover_link": "https://static.tvmaze.com/uploads/images/original_untouched/169/423920.jpg",
     "released": "2016",
     "total episodes": "10"
+  },
+  {
+    "title": "The Man in the High Castle Season 4",
+    "type": "other",
+    "completed": "18-12-2026",
+    "cover_link": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fneverwasmag.com%2Fwp-content%2Fuploads%2F2019%2F12%2FThe-Man-in-the-High-Castle-Season-4-poster.jpg&f=1&nofb=1&ipt=837ad8ba504e81c14d4103b50f851e8bd11c9542187b93763be6350e753eebe5&ipo=images"
   },
   {
     "title": "The Man Who Knew Infinity",
