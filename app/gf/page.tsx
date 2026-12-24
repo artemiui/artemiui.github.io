@@ -82,8 +82,8 @@ const SNOW_FLAKES = [
 export default function ForYouPage() {
   useNightMode();
 
-  const [paletteIndex, setPaletteIndex] = useState(0);
-  const [twinkling, setTwinkling] = useState(true);
+  const [paletteIndex, setPaletteIndex] = useState(2); // frost default
+  const twinkling = true;
   const [tick, setTick] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -105,10 +105,6 @@ export default function ForYouPage() {
 
   const cyclePalette = useCallback(() => {
     setPaletteIndex((i) => (i + 1) % PALETTE_ORDER.length);
-  }, []);
-
-  const toggleTwinkle = useCallback(() => {
-    setTwinkling((prev) => !prev);
   }, []);
 
   const palette = PALETTES[PALETTE_ORDER[paletteIndex]];
@@ -210,25 +206,6 @@ export default function ForYouPage() {
               </div>
             ))}
           </pre>
-        </div>
-
-        <div className="flex items-center gap-3 text-[11px] font-mono text-zinc-500">
-          <button
-            type="button"
-            onClick={cyclePalette}
-            className="hover:text-zinc-200 transition-colors cursor-pointer"
-          >
-            lights: {palette.label}
-          </button>
-          <span aria-hidden="true">·</span>
-          <button
-            type="button"
-            onClick={toggleTwinkle}
-            aria-pressed={twinkling}
-            className="hover:text-zinc-200 transition-colors cursor-pointer"
-          >
-            {twinkling ? "twinkle: on" : "twinkle: off"}
-          </button>
         </div>
 
         <p className="text-center font-mono text-xs sm:text-sm text-zinc-300 tracking-wide">

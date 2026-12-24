@@ -9,6 +9,7 @@ import IdleScreensaver from "@/components/IdleScreensaver";
 import IntroWrapper from "@/components/IntroWrapper";
 import "katex/dist/katex.min.css";
 import GlobalRouteBackground from "@/components/GlobalRouteBackground";
+import ChristmasSnowfall from "@/components/ChristmasSnowfall";
 import RouteShell from "@/components/RouteShell";
 import { siteConfig } from "@/lib/siteConfig";
 import { ThemeProvider } from "@/lib/themeContext";
@@ -110,6 +111,7 @@ export default function RootLayout({
             site={
               <>
                 <GlobalRouteBackground />
+                <ChristmasSnowfall />
                 <IntroWrapper>
                   <div className="min-h-screen flex flex-col">
                     <div className="flex-1 w-full max-w-[768px] mx-auto px-6 py-12">
