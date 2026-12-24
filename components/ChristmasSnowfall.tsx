@@ -29,7 +29,8 @@ function createFlakes(count: number): Flake[] {
 const FLAKES = createFlakes(28);
 
 function isChristmasDay(date: Date): boolean {
-  return date.getMonth() === 11 && date.getDate() === 25;
+  const day = date.getDate();
+  return date.getMonth() === 11 && (day === 24 || day === 25);
 }
 
 export default function ChristmasSnowfall() {
