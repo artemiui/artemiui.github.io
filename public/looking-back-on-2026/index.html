@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 and Humble Beginnings</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --fg: #16161a;
+  --fg-2: #52525b;
+  --muted: #6b6b73;
+  --rule: rgba(22, 22, 26, 0.11);
+  --rule-strong: rgba(22, 22, 26, 0.22);
+  --wash: rgba(22, 22, 26, 0.035);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --selection: rgba(42, 120, 214, 0.16);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --measure: 68ch;
+  --gutter: 24px;
+}
+html.dark, :root.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #09090b;
+  --fg: #ededea;
+  --fg-2: #a3a3ab;
+  --muted: #8b8b93;
+  --rule: rgba(255, 255, 255, 0.12);
+  --rule-strong: rgba(255, 255, 255, 0.24);
+  --wash: rgba(255, 255, 255, 0.04);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --selection: rgba(57, 135, 229, 0.26);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+::selection { background: var(--selection); color: var(--fg); }
+:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 8px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  caret-color: var(--series-1);
+  transition: background-color .2s ease, color .2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- measure & bleed ---------- */
+.page { max-width: 936px; margin: 0 auto; padding: 8px var(--gutter) 96px; }
+.col { max-width: var(--measure); margin-left: 0; margin-right: 0; }
+.bleed { max-width: 100%; margin-left: 0; margin-right: 0; }
+@media (min-width: 1080px) { .page { max-width: 1000px; } }
+
+/* ---------- title block ---------- */
+.title-block { padding-bottom: 32px; border-bottom: 1px solid var(--rule); }
+h1 {
+  font-size: clamp(30px, 4.6vw, 42px); line-height: 1.12;
+  font-weight: 600; letter-spacing: -0.021em; text-wrap: balance;
+  margin-bottom: 16px;
+}
+.authors { font-size: 15.5px; color: var(--fg); margin-bottom: 3px; }
+.affil { font-size: 14px; color: var(--muted); }
+.abstract { margin-top: 24px; }
+.abstract p { font-size: 16.5px; color: var(--fg-2); }
+
+/* ---------- prose ---------- */
+section { margin-top: 64px; scroll-margin-top: 72px; }
+h2 {
+  font-size: 22px; font-weight: 600; letter-spacing: -0.014em;
+  margin-bottom: 20px; text-wrap: balance;
+}
+h2 .s {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 400;
+  color: var(--muted); margin-right: 12px; font-variant-numeric: tabular-nums;
+  min-width: 18px; display: inline-block;
+}
+h3 {
+  font-size: 16px; font-weight: 600; margin: 34px 0 12px;
+  letter-spacing: -0.008em; color: var(--fg);
+}
+p { color: var(--fg-2); margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--fg); font-weight: 600; }
+em { font-style: italic; }
+a {
+  color: var(--fg); text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px; text-decoration-thickness: 1px;
+  transition: text-decoration-color .14s var(--ease-out);
+}
+a:hover { text-decoration-color: var(--series-1); }
+
+/* ---------- lists ---------- */
+.ruled-list {
+  list-style: none; padding-left: 0; margin: 0;
+}
+.ruled-list li {
+  padding: 6px 0;
+  color: var(--fg-2); font-size: 15.5px; line-height: 1.58;
+  display: grid; grid-template-columns: 24px 1fr; gap: 10px;
+}
+.ruled-list li .idx {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums; padding-top: 3px;
+}
+
+.more-list {
+  list-style: none; padding-left: 0; margin: 8px 0 0;
+}
+.more-list li {
+  padding: 5px 0;
+  font-size: 15px; line-height: 1.58; color: var(--fg-2);
+}
+
+/* ---------- media section ---------- */
+.media-group { margin-top: 32px; }
+.media-group:first-of-type { margin-top: 8px; }
+.group-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  margin-bottom: 14px;
+}
+.group-head h3 { margin: 0; font-size: 15px; font-weight: 600; }
+.group-head .count {
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 20px 14px;
+  align-items: start;
+}
+@media (max-width: 520px) {
+  .poster-grid {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    gap: 16px 12px;
+  }
+}
+
+/* Mixed-aspect row for Anime (one portrait, one landscape) */
+.mixed-row {
+  display: flex; flex-wrap: wrap; gap: 20px 16px; align-items: flex-start;
+}
+.mixed-row .item-portrait { width: 120px; flex: 0 0 120px; }
+.mixed-row .item-landscape { width: 256px; max-width: 100%; flex: 0 1 256px; }
+@media (max-width: 440px) {
+  .mixed-row .item-portrait { width: 104px; flex: 0 0 104px; }
+  .mixed-row .item-landscape { width: 100%; flex: 1 1 210px; }
+}
+
+/* Single wide banner for Games */
+.wide-row {
+  display: grid; grid-template-columns: minmax(220px, 320px);
+  gap: 16px; align-items: start;
+}
+
+.media-item { display: flex; flex-direction: column; min-width: 0; }
+.cover {
+  position: relative; width: 100%; aspect-ratio: 2 / 3;
+  background: var(--wash); border: 1px solid var(--rule);
+  border-radius: 4px; overflow: hidden;
+}
+.cover.cover-land { aspect-ratio: 715 / 500; }
+.cover.cover-wide { aspect-ratio: 16 / 9; }
+.cover img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: opacity .2s var(--ease-out);
+}
+.cover.is-broken {
+  display: flex; align-items: center; justify-content: center;
+  padding: 8px; text-align: center;
+}
+.cover.is-broken::after {
+  content: "cover unavailable";
+  font-family: var(--font-mono); font-size: 10px; color: var(--muted);
+}
+.cover.is-broken img { display: none; }
+
+.m-title {
+  margin-top: 7px; font-size: 12.5px; font-weight: 500;
+  color: var(--fg); line-height: 1.3; word-break: break-word;
+}
+.m-meta {
+  margin-top: 3px; font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--muted); line-height: 1.35; font-variant-numeric: tabular-nums;
+}
+.m-meta .rating { color: var(--fg-2); }
+
+.media-notes { margin-top: 26px; }
+.media-notes .note-cap {
+  font-size: 12.5px; color: var(--muted); padding: 4px 0 8px;
+}
+.media-notes .note-row {
+  display: grid; grid-template-columns: minmax(140px, 210px) 1fr;
+  gap: 4px 18px; padding: 7px 0;
+  font-size: 13.5px; line-height: 1.5;
+}
+.media-notes .note-row .nt { color: var(--fg); font-weight: 500; }
+.media-notes .note-row .nd {
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--muted);
+  display: block; margin-top: 1px; font-variant-numeric: tabular-nums;
+}
+.media-notes .note-row .nb { color: var(--fg-2); }
+@media (max-width: 560px) {
+  .media-notes .note-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 18px; }
+  body { font-size: 15.5px; }
+  .page { padding-bottom: 80px; }
+  section { margin-top: 48px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="title-block col">
+    <h1>2026 and Humble Beginnings</h1>
+    <div class="authors">Artemio Arcega</div>
+    <div class="affil">Commentary · December 26, 2026</div>
+    <div class="abstract">
+      <p>A reflection of my year in 2026 and my goals for 2027</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="wins" class="col">
+      <h2><span class="s">1</span>The Wins</h2>
+      <ul class="ruled-list">
+        <li><span class="idx">01</span><span>Won first place (tied with Paul, great guy) in the Emmanuel Q. Fernando Philosophy Undergraduate Conference under Philosophy of Science, to which I discussed digital twins and their ontological limitations</span></li>
+        <li><span class="idx">02</span><span>Successfully co-headed the Philippine Junior Data Science Challenge 2026</span></li>
+        <li><span class="idx">03</span><span>Shifted to BS Statistics from BA Philosophy, successfully passed application for BS Mathematics</span></li>
+        <li><span class="idx">04</span><span>Over a dozen software, web projects across 1,006 commits (as of December 26, 2026). Including my personal favorites, <strong>gödle by A. Arcega</strong>, <strong>Narra</strong>.</span></li>
+        <li><span class="idx">05</span><span>Wrote a piece, 'The philosopher's place in an algorithmic world', advocating for critical thinking in the university in the age of emergent behaviors of large language models.</span></li>
+        <li><span class="idx">06</span><span>Completed a Pareto frontier for in-silico drug design, screening 33 plant compounds against 90+ proteins for a data science project, completed the IBM Data Science program in Coursera across 12 courses.</span></li>
+        <li><span class="idx">07</span><span>Won 2nd runner-up in my first and only hackathon of the year upon invitation by the GOAT, Julia in the UST CSSPrint 2026.</span></li>
+        <li><span class="idx">08</span><span>Went to 3 concerts by the UP Symphony Orchestra this year!</span></li>
+        <li><span class="idx">09</span><span>My girlfriend, Sophia</span></li>
+      </ul>
+    </section>
+
+    <section id="volunteering" class="col">
+      <h2><span class="s">2</span>Volunteering</h2>
+      <p>
+        This year, there were many opportunities that arose. Namely, as a graphics and media volunteer of the UP Office of Athletics and Sports Development (Thank you, Elle!) and with the UP Esports Varsity Team (shout-out to the goat Zoe), a part of the executive board of the UP Data Science Society, the chance to co-head the biggest data science competition in the country in the PJDSC, the chance to be part of the Academic Committee of the newly-revived UP Philosophical Society, and elected Board of Trustee in my high school's Alumni Association (Thank you, sir Billy!).
+      </p>
+      <p>
+        Volunteering in particular for the UP OASD has been an amazing experience. I love interviewing players and making publication materials (spoiler alert: the pubs are my favorite part). I just wish my phone didn't have a 50% chance of crashing so I wouldn't feel guilty going to Basketball games.
+      </p>
+    </section>
+
+    <section id="up-dss" class="col">
+      <h2><span class="s">3</span>The UP Data Science Society</h2>
+      <p>
+        The society deserves its own section. It's been such a large portion of my life throughout this year.
+      </p>
+      <p>
+        Many things changed throughout 2026, and it surely was nothing short of ambitious. Early in the year, at the UP Data Science Society Alternative Classroom Learning Experience (ACLE), I was asked by our to-be Executive Director, Jess, to lead the Philippine Junior Data Science Challenge 2026. A large endeavour, to which the yes-man in myself accepted! And of course, I was asked a 'favor' to be Deputy Director upon the restructuring of the organization, to which I also accepted.
+      </p>
+      <p>
+        The Philippine Junior Data Science Challenge 2026 was ambitious. It was, to our knowledge, the largest iteration so far. The planning, the preparation, and the execution were nothing short of both invigorating and frightening, considering the fact that it was really the first time I had led such a big project. That of course, comes with the help of my co-head, Joao, and the very amazing managers that came with us.
+      </p>
+      <p>
+        It was also a pleasure to spearhead the Globe Data Sessions, continuing from the work of the previous academic year executive board with Sir Marky.
+      </p>
+    </section>
+
+    <section id="projects" class="col">
+      <h2><span class="s">4</span>Projects</h2>
+      <p>Across 1,006 commits, I had built:</p>
+
+      <h3>The Favourites</h3>
+      <p>
+        <strong>Narra</strong> is a fun one. It was a software, lightweight twist to using Discord as my notetaker. I used to do it in 2022, and actually had a reasonably sized personal Discord server containing all my notes. I had barely touched LaTeX by then, but I even had that one LaTeX bot on Discord in it just in case. It was my own, personal paradise. Currently maintaining this project and keeping it open-source. Marketing it will be my future prospect coming into 2027.
+      </p>
+      <p>
+        <strong>gödle by A. Arcega</strong> builds on my ideas while studying for Philosophy 12, Intermediate Logic. A required course under my time in the Philosophy program of the University. A fun, Wordle-y take on symbolic logic that I still answer to this day. I was astonishingly surprised upon learning that... people played my game. I was so happy. Continuously working on this too. The account system, likely, needs the most work before full-on marketing.
+      </p>
+
+      <h3>More</h3>
+      <ul class="more-list">
+        <li><strong>kamatis</strong> : a cli pomodoro timer, simple, but a case study nonetheless!</li>
+        <li><strong>carouselsim</strong> : emerged from my frustrations with the 'pagpapapuno' culture in bus rapid transit lines, when they should, you know, be rapid.</li>
+        <li><strong>phi</strong> - a local, self-hosted X formerly Twitter alternative. Perfect for a yapper like me.</li>
+        <li><strong>IRIS</strong> - a TUI-based AI harness for personal work. Also learned about remote controlling via LAN, harness design, etc.</li>
+        <li><strong>Orion</strong> - secret</li>
+      </ul>
+    </section>
+
+    <section id="media" class="bleed">
+      <div class="col">
+        <h2><span class="s">5</span>Media</h2>
+      </div>
+
+      <div class="media-group" data-group="movie">
+        <div class="group-head">
+          <h3>Films</h3>
+          <span class="count">15</span>
+        </div>
+        <div class="poster-grid">
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://upload.wikimedia.org/wikipedia/en/b/b2/ReturnOfTheJediPoster1983.jpg" alt="Cover poster for Star Wars: Episode VI - Return of the Jedi" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Star Wars: Episode VI - Return of the Jedi</div>
+            <div class="m-meta">Dec 26 · Rewatch</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/2/7/0/6/2706-star-wars-0-600-0-900-crop.jpg?v=f1f1271bf5" alt="Cover poster for Star Wars: Episode IV - A New Hope" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Star Wars: Episode IV - A New Hope</div>
+            <div class="m-meta">Dec 23 · Rewatch</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://upload.wikimedia.org/wikipedia/en/3/3f/The_Empire_Strikes_Back_%281980_film%29.jpg" alt="Cover poster for Star Wars: Episode V - The Empire Strikes Back" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Star Wars: Episode V - The Empire Strikes Back</div>
+            <div class="m-meta">Dec 23 · Rewatch</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/6/1/7/4/4/3/617443-dune-part-two-0-600-0-900-crop.jpg?v=cc533700f8" alt="Cover poster for Dune: Part Two" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Dune: Part Two</div>
+            <div class="m-meta"><span class="rating">5.0/5</span> · Dec 22</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/sm/upload/nx/8b/vs/gc/cDbNAY0KM84cxXhmj8f0dLWza3t-0-600-0-900-crop.jpg?v=49eed12751" alt="Cover poster for Dune: Part One" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Dune: Part One</div>
+            <div class="m-meta"><span class="rating">5.0/5</span> · Dec 21</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fstatic1.tribute.ca%2Fposter%2F660x980%2Favengers-doomsday-291233.jpg&amp;f=1&amp;nofb=1&amp;ipt=41f935ae12003f17ff43528901a078a311a088879bbf01a987e5fbfe80520b33&amp;ipo=images" alt="Cover poster for Avengers: Doomsday" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Avengers: Doomsday</div>
+            <div class="m-meta"><span class="rating">2.0/5</span> · Dec 19</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/2/6/5/4/3/9/265439-blade-runner-2049-0-230-0-345-crop.jpg?v=86735e0bb8" alt="Cover poster for Blade Runner 2049" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Blade Runner 2049</div>
+            <div class="m-meta">Nov 28</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/3/9/0/0/3/9/390039-john-wick-chapter-3-parabellum-0-230-0-345-crop.jpg?v=589aeaad00" alt="Cover poster for John Wick: Chapter 3 – Parabellum" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">John Wick: Chapter 3 – Parabellum</div>
+            <div class="m-meta">Nov 28</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/5/3/0/8/8/2/530882-john-wick-chapter-4-0-230-0-345-crop.jpg?v=bc32219057" alt="Cover poster for John Wick: Chapter 4" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">John Wick: Chapter 4</div>
+            <div class="m-meta">Nov 28</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/6/1/1/2/8/8/611288-project-hail-mary-0-230-0-345-crop.jpg?v=ac31b6ec03" alt="Cover poster for Project Hail Mary" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Project Hail Mary</div>
+            <div class="m-meta">Sep 12 · IMAX</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://a.ltrbxd.com/resized/film-poster/5/1/3/4/8/51348-roman-holiday-0-230-0-345-crop.jpg?v=7329a156b1" alt="Cover poster for Roman Holiday" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Roman Holiday</div>
+            <div class="m-meta">Sep 11</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://upload.wikimedia.org/wikipedia/en/2/23/IsleOfDogsFirstLook.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail_unscaled" alt="Cover poster for 犬ヶ島 (Isle of Dogs)" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">犬ヶ島</div>
+            <div class="m-meta">Aug 21</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/88/The_Piano_Teacher_film.jpg/250px-The_Piano_Teacher_film.jpg?utm_source=en.wikipedia.org&amp;utm_campaign=parser&amp;utm_content=thumbnail" alt="Cover poster for La Pianiste" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">La Pianiste</div>
+            <div class="m-meta">Aug 17</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://upload.wikimedia.org/wikipedia/en/0/05/Obsession_theatrical_poster.jpeg" alt="Cover poster for Obsession" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Obsession</div>
+            <div class="m-meta"><span class="rating">5.0/5</span> · Aug 03</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://upload.wikimedia.org/wikipedia/en/3/3d/Backrooms_%28film%29_poster.jpg" alt="Cover poster for Backrooms" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Backrooms</div>
+            <div class="m-meta"><span class="rating">5.0/5</span> · Aug 02</div>
+          </article>
+        </div>
+
+        <div class="media-notes col">
+          <div class="note-cap">Notes</div>
+          <div class="note-row">
+            <div>
+              <span class="nt">John Wick: Chapter 3 – Parabellum</span>
+              <span class="nd">Nov 28, 2026</span>
+            </div>
+            <div class="nb">Really liked it. It feels like cyberpunk.</div>
+          </div>
+          <div class="note-row">
+            <div>
+              <span class="nt">Project Hail Mary</span>
+              <span class="nd">Sep 12, 2026</span>
+            </div>
+            <div class="nb">Rewatch on IMAX with my girlfriend. Amazing to finally experience it in cinemas. "What's Grace doing, question? Having a moment."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-group" data-group="anime">
+        <div class="group-head">
+          <h3>Anime</h3>
+          <span class="count">2</span>
+        </div>
+        <div class="mixed-row">
+          <article class="media-item item-portrait">
+            <div class="cover">
+              <img src="https://static.tvmaze.com/uploads/images/original_untouched/6/16045.jpg" alt="Cover art for The Boondocks" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">The Boondocks</div>
+            <div class="m-meta">Nov 28</div>
+          </article>
+
+          <article class="media-item item-landscape">
+            <div class="cover cover-land">
+              <img src="https://www.cyberpunk.net/build/images/edgerunners2/swiper/1-584a6f02.jpg" alt="Cover art for Cyberpunk: Edgerunners 2" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Cyberpunk: Edgerunners 2</div>
+            <div class="m-meta">Oct 30</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-group" data-group="game">
+        <div class="group-head">
+          <h3>Games</h3>
+          <span class="count">1</span>
+        </div>
+        <div class="wide-row">
+          <article class="media-item">
+            <div class="cover cover-wide">
+              <img src="https://www.callofduty.com/content/dam/atvi/callofduty/cod-touchui/mw4/home/hero/MW4LP_BGHero_XL.webp" alt="Cover art for Call of Duty: Modern Warfare 4 2026" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">Call of Duty: Modern Warfare 4 2026</div>
+            <div class="m-meta">Oct 30</div>
+          </article>
+        </div>
+      </div>
+
+      <div class="media-group" data-group="other">
+        <div class="group-head">
+          <h3>TV series</h3>
+          <span class="count">4</span>
+        </div>
+        <div class="poster-grid">
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fneverwasmag.com%2Fwp-content%2Fuploads%2F2019%2F12%2FThe-Man-in-the-High-Castle-Season-4-poster.jpg&amp;f=1&amp;nofb=1&amp;ipt=837ad8ba504e81c14d4103b50f851e8bd11c9542187b93763be6350e753eebe5&amp;ipo=images" alt="Cover poster for The Man in the High Castle Season 4" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">The Man in the High Castle Season 4</div>
+            <div class="m-meta">Dec 18</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fimages.justwatch.com%2Fposter%2F306426849%2Fs718%2Fseason-3.jpg&amp;f=1&amp;nofb=1&amp;ipt=5cf4ca0505827957edde4da7b7d08faa653ed35a0ba532b50ee86ae055398d59&amp;ipo=images" alt="Cover poster for The Man in the High Castle Season 3" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">The Man in the High Castle Season 3</div>
+            <div class="m-meta">Dec 12</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://static.tvmaze.com/uploads/images/original_untouched/169/423920.jpg" alt="Cover poster for The Man in the High Castle Season 2" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">The Man in the High Castle Season 2</div>
+            <div class="m-meta">Started Dec 02</div>
+          </article>
+
+          <article class="media-item">
+            <div class="cover">
+              <img src="https://static.tvmaze.com/uploads/images/original_untouched/169/423919.jpg" alt="Cover poster for The Man in the High Castle Season 1" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+            </div>
+            <div class="m-title">The Man in the High Castle Season 1</div>
+            <div class="m-meta">Dec 02</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="next-year" class="col">
+      <h2><span class="s">6</span>2027</h2>
+      <p>
+        I had recently gotten accepted to the Internship @ Meralco (I@M) Program. I am working on the affidavit, and am both excited and scared to work since I'll be going with a regular 15 unit load. But so far, it looks like the following year will be bright.
+      </p>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   THEME: follow the host page (postMessage) or the shared
+   localStorage key. The page has no toggle of its own.
+   ============================================================ */
+function initTheme() {
+  try {
+    const saved = localStorage.getItem('theme');
+    const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefers));
+  } catch (e) {}
+}
+initTheme();
+window.addEventListener('storage', e => { if (e.key === 'theme') initTheme(); });
+window.addEventListener('message', e => {
+  if (e.data && (e.data.theme === 'dark' || e.data.theme === 'light')) {
+    document.documentElement.classList.toggle('dark', e.data.theme === 'dark');
+    reportHeight(true);
+  }
+});
+
+/* ============================================================
+   HEIGHT SYNC: report document height to InteractivePost.tsx
+   ============================================================ */
+let lastH = 0;
+function reportHeight(force = false) {
+  const h = Math.ceil(document.documentElement.scrollHeight);
+  if (!force && Math.abs(h - lastH) < 2) return;
+  lastH = h;
+  try { parent.postMessage({ type: 'rendition-height', height: h }, '*'); } catch (e) {}
+}
+if (window.ResizeObserver) new ResizeObserver(() => reportHeight()).observe(document.documentElement);
+window.addEventListener('load', () => reportHeight(true));
+window.addEventListener('resize', () => setTimeout(() => reportHeight(true), 120));
+setTimeout(() => reportHeight(true), 300);
+setTimeout(() => reportHeight(true), 1200);
+setTimeout(() => reportHeight(true), 2500);
+
+/* ============================================================
+   MEDIA: graceful broken-cover fallback
+   ============================================================ */
+document.querySelectorAll('.cover img').forEach(img => {
+  const markBroken = () => {
+    img.closest('.cover')?.classList.add('is-broken');
+    reportHeight();
+  };
+  img.addEventListener('error', markBroken, { once: true });
+  img.addEventListener('load', () => {
+    if (img.naturalWidth === 0) markBroken();
+    else reportHeight();
+  }, { once: true });
+  if (img.complete && img.naturalWidth === 0) markBroken();
+});
+</script>
+</body>
+</html>
