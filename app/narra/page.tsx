@@ -6,7 +6,7 @@ import styles from "./narra.module.css";
 
 const repo = "https://github.com/artemiui/narra";
 const releases = `${repo}/releases/latest`;
-const doc = (file: string) => `${repo}/blob/v0.4.0/docs/${file}`;
+const doc = (file: string) => `${repo}/blob/v0.4.1/docs/${file}`;
 
 // Screens of the app. To update them, replace the files in public/narra/shots/ and keep the names.
 const shots = {
@@ -22,6 +22,15 @@ const shots = {
 
 // Newest first. Each release is tagged v<version> on GitHub.
 const changelog = [
+  {
+    version: "0.4.1",
+    date: "December 26, 2026",
+    changes: [
+      "Redesigned the Appearance theme selector in Preferences with Light, Dark and Custom tabs, an active theme summary bar with palette dots, wider 3-column preview cards with accent colors and full theme names, and a dedicated Custom theme editor with live preview and hex readouts.",
+      "Large workspaces (over 200 notes or boards, with no saved folder state) now start with folders collapsed, cutting a 5,000-note workspace's total private working set from ~342 MB to ~161 MB.",
+      "The system monitor now initializes lazily when the in-app Memory and CPU readout is first polled.",
+    ],
+  },
   {
     version: "0.4.0",
     date: "December 18, 2026",
