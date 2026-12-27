@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I work, December 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --fg: #16161a;
+  --fg-2: #52525b;
+  --muted: #6b6b73;
+  --rule: rgba(22, 22, 26, 0.11);
+  --rule-strong: rgba(22, 22, 26, 0.22);
+  --wash: rgba(22, 22, 26, 0.035);
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --selection: rgba(42, 120, 214, 0.16);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --measure: 68ch;
+  --gutter: 24px;
+}
+html.dark, :root.dark {
+  color-scheme: dark;
+  --bg: #09090b;
+  --surface: #09090b;
+  --fg: #ededea;
+  --fg-2: #a3a3ab;
+  --muted: #8b8b93;
+  --rule: rgba(255, 255, 255, 0.12);
+  --rule-strong: rgba(255, 255, 255, 0.24);
+  --wash: rgba(255, 255, 255, 0.04);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --selection: rgba(57, 135, 229, 0.26);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+::selection { background: var(--selection); color: var(--fg); }
+:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; border-radius: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 8px; border: 3px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  caret-color: var(--series-1);
+  transition: background-color .2s ease, color .2s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- measure & bleed ---------- */
+.page { max-width: 936px; margin: 0 auto; padding: 8px var(--gutter) 96px; }
+.col { max-width: var(--measure); margin-left: 0; margin-right: 0; }
+.bleed { max-width: 100%; margin-left: 0; margin-right: 0; }
+@media (min-width: 1080px) { .page { max-width: 1000px; } }
+
+/* ---------- title block ---------- */
+.title-block { padding-bottom: 8px; }
+h1 {
+  font-size: clamp(30px, 4.6vw, 42px); line-height: 1.12;
+  font-weight: 600; letter-spacing: -0.021em; text-wrap: balance;
+  margin-bottom: 16px;
+}
+.authors { font-size: 15.5px; color: var(--fg); margin-bottom: 3px; }
+.affil { font-size: 14px; color: var(--muted); }
+.abstract { margin-top: 24px; }
+.abstract p { font-size: 16.5px; color: var(--fg-2); }
+
+/* ---------- prose ---------- */
+section { margin-top: 52px; scroll-margin-top: 72px; }
+h2 {
+  font-size: 22px; font-weight: 600; letter-spacing: -0.014em;
+  margin-bottom: 20px; text-wrap: balance;
+}
+h2 .s {
+  font-family: var(--font-mono); font-size: 13.5px; font-weight: 400;
+  color: var(--muted); margin-right: 12px; font-variant-numeric: tabular-nums;
+  min-width: 18px; display: inline-block;
+}
+h3 {
+  font-size: 16px; font-weight: 600; margin: 34px 0 12px;
+  letter-spacing: -0.008em; color: var(--fg);
+}
+p { color: var(--fg-2); margin-bottom: 16px; }
+p:last-child { margin-bottom: 0; }
+strong { color: var(--fg); font-weight: 600; }
+em { font-style: italic; }
+a {
+  color: var(--fg); text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px; text-decoration-thickness: 1px;
+  transition: text-decoration-color .14s var(--ease-out);
+}
+a:hover { text-decoration-color: var(--series-1); }
+
+
+/* ---------- figures ---------- */
+figure.shot { margin: 24px 0 8px; }
+figure.shot img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  background: var(--wash); box-shadow: 0 0 0 1px var(--rule);
+}
+figure.shot figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+figure.meme { max-width: 420px; }
+/* ---------- stack at a glance ---------- */
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 28px; }
+.stack > a, .stack > div {
+  display: block; padding: 14px 16px; border-radius: 8px; background: var(--wash);
+  text-decoration: none; color: inherit; transition: background-color .16s var(--ease-out);
+}
+.stack a:hover { background: var(--selection); }
+.stack .k { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .02em; }
+.stack .v { margin-top: 4px; font-size: 15px; font-weight: 600; color: var(--fg); }
+.stack .n { margin-top: 2px; font-size: 13px; color: var(--fg-2); line-height: 1.45; }
+.lead { font-size: 16.5px; }
+@media (max-width: 760px) {
+  :root { --gutter: 18px; }
+  body { font-size: 15.5px; }
+  .page { padding-bottom: 80px; }
+  section { margin-top: 44px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="title-block col">
+    <h1>How I work, December 2026</h1>
+    <div class="authors">Artemio Arcega</div>
+    <div class="affil">Developer Log &middot; December 27, 2026</div>
+    <div class="abstract">
+      <p>The notes app, harness, skills and models I ended the year on, and why I keep switching.</p>
+    </div>
+    <div class="stack">
+      <div><div class="k">Where it lives</div><div class="v">Google Workspace</div><div class="n">Education plan through UP</div></div>
+      <a href="/narra"><div class="k">Notes</div><div class="v">Narra</div><div class="n">Mine, replaced Obsidian</div></a>
+      <div><div class="k">Tablet</div><div class="v">Rie</div><div class="n">Android, for my MatePad</div></div>
+      <div><div class="k">Harness</div><div class="v">Herdr</div><div class="n">After OpenCode and T3 Code</div></div>
+      <div><div class="k">Skills</div><div class="v">pstack, Hyperframes</div><div class="n">Work and motion graphics</div></div>
+      <div><div class="k">Models</div><div class="v">Gemini and Claude</div><div class="n">AI Pro plus a shared Pro plan</div></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="lives" class="col">
+      <h2>Where it all lives</h2>
+      <p>Everything is on Google Workspace, since the Education Plans in UP give us extensive control over Google.</p>
+    </section>
+
+    <section id="notes" class="col">
+      <h2>Notetaking</h2>
+      <p>Narra was made to suit my thinking. To read more about it, visit <a href="https://artemiui.vercel.app/narra" target="_top">its page</a>.</p>
+      <p>I moved from Obsidian simply because it was getting too slow and bloated for me. Too many things I didn't need, too many configurations. It was a similar migration from Notion, except this time I had the capacity to create my own alternative.</p>
+      <p>With Narra, I also made an Android app for my Huawei MatePad 11.5 SE called <strong>Rie</strong>. Rie accommodates a funnel I do all the time: write something in my notes app, take a screenshot, then have an LLM give me a hint, check my work, or graph it. Those three are the core of Rie.</p>
+      <p>By 2027, Rie will be available on the Google Play Store. Narra will get its mobile port soon as well.</p>
+    </section>
+
+    <section id="harness" class="col">
+      <h2>Harness</h2>
+      <p>I've been between harnesses for the past two months: OpenCode, T3 Code, and my own fork of Claude Code with an attempt at replicating the persistent memory of Hermes Agent. That includes jumping between Antigravity and Claude Code sessions as well. I prefer CLI interfaces most of the time, so migrating to <strong>Herdr</strong> felt like a natural step.</p>
+      <figure class="shot meme">
+        <img src="meme.webp" alt="A meme titled 'nah bro, I built my own harness': a crowd of stick figures walking one way, and one figure alone on a separate path inside a speech bubble" width="590" height="507" loading="lazy" decoding="async">
+      </figure>
+      <p>It feels really nice to use. As I've said in a previous article, modular and, to add, modable interfaces are the future. That goes for the next lineage of control and peripheral interfaces too, like replacing typing with silent speech.</p>
+      <figure class="shot">
+        <img src="herdr.webp" alt="Herdr's home screen in dark mode, showing usage meters for Claude, Copilot and Antigravity on the left, a task box in the middle and a Git panel on the right" width="1916" height="1025" loading="lazy" decoding="async">
+        <figcaption>Herdr's home screen. The sidebar keeps my Claude, Copilot and Antigravity usage in view, which matters on a token budget.</figcaption>
+      </figure>
+      <p>I had also been building my own persistent-memory agent called <strong>IRIS</strong>, based on the much-favored JARVIS, the holy grail of AI assistants.</p>
+      <figure class="shot">
+        <img src="iris.webp" alt="IRIS, a terminal assistant, with its pixel logo, a prompt box reading Ask anything, the model Claude Sonnet 5.6 at low effort, and a now-playing bar at the bottom" width="1536" height="833" loading="lazy" decoding="async">
+        <figcaption>IRIS 0.1.0 in a terminal: a prompt, a pinned model and a music bar.</figcaption>
+      </figure>
+      <p>It still lacks most of the features I wish it had, so it's a significant work in progress. It's funny, though: I've spent something like 10,000 PHP (more or less) in tokens on it and it's still&hellip; ass.</p>
+    </section>
+
+    <section id="skills" class="col">
+      <h2>Skills</h2>
+      <p><strong>Lauren Tan's cursor/pstack</strong> has been a major part of my workflow, particularly because of its robustness and token efficiency. Combined with Gemini Helium, even on max effort, it gets a lot done for very little token cost.</p>
+      <p>The motion graphics you've seen for the Philippine Junior Data Science Challenge, g&ouml;dle by A. Arcega and Narra are all made with <strong>Hyperframes</strong>. It gives wide control over the timeline, so I don't have to export previews all over again to make rudimentary tweaks.</p>
+    </section>
+
+    <section id="models" class="col">
+      <h2>Models</h2>
+      <p>Model use this year revolved around my Google AI Pro plan, combined with my sister's Claude Pro plan. I was extremely disappointed with Opus 5.5 going in, but that was because of some random BS Anthropic was pulling in mid-November. With the sudden influx of Gemini releases, I began using Gemini more. I've had the Google AI Pro plan since about December of last year, when I first started working on this blog.</p>
+      <p>Local models I tried out were DeepSeek Coder quantized at 2B parameters and K2 Horizon. While making IRIS, I also tried different kinds of specialized open-weight models: Parakeet, SannoTTS and Kokoro.</p>
+    </section>
+  </main>
+</div>
+<script>
+/* ============================================================
+   THEME: follow the host page (postMessage) or the shared
+   localStorage key. The page has no toggle of its own.
+   ============================================================ */
+function initTheme() {
+  try {
+    const saved = localStorage.getItem('theme');
+    const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && prefers));
+  } catch (e) {}
+}
+initTheme();
+window.addEventListener('storage', e => { if (e.key === 'theme') initTheme(); });
+window.addEventListener('message', e => {
+  if (e.data && (e.data.theme === 'dark' || e.data.theme === 'light')) {
+    document.documentElement.classList.toggle('dark', e.data.theme === 'dark');
+    reportHeight(true);
+  }
+});
+
+/* ============================================================
+   HEIGHT SYNC: report document height to InteractivePost.tsx
+   ============================================================ */
+let lastH = 0;
+function reportHeight(force = false) {
+  const h = Math.ceil(document.documentElement.scrollHeight);
+  if (!force && Math.abs(h - lastH) < 2) return;
+  lastH = h;
+  try { parent.postMessage({ type: 'rendition-height', height: h }, '*'); } catch (e) {}
+}
+if (window.ResizeObserver) new ResizeObserver(() => reportHeight()).observe(document.documentElement);
+window.addEventListener('load', () => reportHeight(true));
+window.addEventListener('resize', () => setTimeout(() => reportHeight(true), 120));
+setTimeout(() => reportHeight(true), 300);
+setTimeout(() => reportHeight(true), 1200);
+setTimeout(() => reportHeight(true), 2500);
+document.querySelectorAll('img').forEach(i => i.addEventListener('load', () => reportHeight()));
+
+</script>
+</body>
+</html>
