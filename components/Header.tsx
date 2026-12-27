@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import StatusNote from "./StatusNote";
 
 export default function Header() {
   const pathname = usePathname();
@@ -31,24 +32,27 @@ export default function Header() {
         <ThemeToggle />
       </div>
 
-      <h1 data-ascii-name className="w-fit">
-        <span className="sr-only">artemio</span>
-        <picture className="block w-20 sm:w-24 dark:invert">
-          <source
-            media="(prefers-reduced-motion: reduce)"
-            srcSet="/videos/mascot-poster.png"
-          />
-          <Image
-            src="/videos/mascot.webp"
-            alt=""
-            width={360}
-            height={360}
-            unoptimized
-            loading="eager"
-            className="block h-auto w-full"
-          />
-        </picture>
-      </h1>
+      <div className="flex items-start gap-3">
+        <h1 data-ascii-name className="w-fit shrink-0">
+          <span className="sr-only">artemio</span>
+          <picture className="block w-20 sm:w-24 dark:invert">
+            <source
+              media="(prefers-reduced-motion: reduce)"
+              srcSet="/videos/mascot-poster.png"
+            />
+            <Image
+              src="/videos/mascot.webp"
+              alt=""
+              width={360}
+              height={360}
+              unoptimized
+              loading="eager"
+              className="block h-auto w-full"
+            />
+          </picture>
+        </h1>
+        <StatusNote />
+      </div>
       <nav className="w-full flex flex-wrap items-center justify-start gap-x-3 sm:gap-x-5 gap-y-2 text-xs sm:text-sm font-mono leading-relaxed">
         <Link
           href="/"

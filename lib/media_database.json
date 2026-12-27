@@ -3149,6 +3149,12 @@
     "cover_link": "https://images.igdb.com/igdb/image/upload/t_cover_big_2x/cob1g4.jpg"
   },
   {
+    "title": "Star Wars: Episode I - The Phantom Menace",
+    "type": "movie",
+    "completed": "27-12-2026",
+    "cover_link": "https://image.tmdb.org/t/p/w500/xQzMnuiv81d0gfUIVstuleNutjA.jpg"
+  },
+  {
     "title": "Star Wars: Episode IV - A New Hope",
     "type": "movie",
     "director": "George Lucas",
@@ -3165,6 +3171,12 @@
     "completed": "23-12-2026",
     "body": "Rewatch.",
     "cover_link": "https://upload.wikimedia.org/wikipedia/en/3/3f/The_Empire_Strikes_Back_%281980_film%29.jpg"
+  },
+  {
+    "title": "Star Wars: Episode VI - Return of the Jedi",
+    "type": "movie",
+    "completed": "25-12-2026",
+    "cover_link": "https://m.media-amazon.com/images/I/71r6gNkjLhL._AC_SL1422_.jpg"
   },
   {
     "title": "Steins;Gate",
