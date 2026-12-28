@@ -47,19 +47,19 @@ The renderer lives outside the repo, in `~/Documents/media-cards`. Pass the exac
 
 PowerShell:
 ```powershell
-& "$HOME\Documents\media-cards\.venv\Scripts\python.exe" "$HOME\Documents\media-cards\designs\sao\design.py" "<title>" --type <type>
+& "$HOME\Documents\media-cards\.venv\Scripts\python.exe" "$HOME\Documents\media-cards\designs\mono\design.py" "<title>" --type <type>
 ```
 
 Bash:
 ```bash
-~/Documents/media-cards/.venv/Scripts/python ~/Documents/media-cards/designs/sao/design.py "<title>" --type <type>
+~/Documents/media-cards/.venv/Scripts/python ~/Documents/media-cards/designs/mono/design.py "<title>" --type <type>
 ```
 
-It writes a 6 s 1080x1920 `.mp4` and a `.png` to `designs/sao/out/` and prints both paths.
+It writes a 9.9 s 1080x1920 60 fps `.mp4` and a `.png` to `designs/mono/out/` and prints both paths. A render takes about 3 minutes.
 
 - Look at the PNG before reporting (right cover, title fits).
-- Sound effects are unlicensed game-menu rips. Add `--silent` if the user wants a clean upload.
-- If `card_sao.exe` is missing, run `bash build.sh` in `designs/sao` first.
+- Sounds are keyboard thocks only; never add chimes. `--silent` leaves them out.
+- If `card_mono.exe` is missing, run `bash build.sh` in `designs/mono` first.
 - If `~/Documents/media-cards` doesn't exist on this machine, log the entry and say the video was skipped.
 
 ## 5. Commit and push
