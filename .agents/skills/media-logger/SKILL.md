@@ -43,24 +43,26 @@ npm run build
 
 ## 4. Video
 
-The renderer lives outside the repo, in `~/Documents/media-cards`. Pass the exact title and type.
+The renderer is in `tools/story-card` (setup in its README). Pass the exact title and type, from the repo root.
 
 PowerShell:
 ```powershell
-& "$HOME\Documents\media-cards\.venv\Scripts\python.exe" "$HOME\Documents\media-cards\designs\mono\design.py" "<title>" --type <type>
+& "$HOME\Documents\media-cards\.venv\Scripts\python.exe" tools\story-card\design.py "<title>" --type <type>
 ```
 
 Bash:
 ```bash
-~/Documents/media-cards/.venv/Scripts/python ~/Documents/media-cards/designs/mono/design.py "<title>" --type <type>
+~/Documents/media-cards/.venv/Scripts/python tools/story-card/design.py "<title>" --type <type>
 ```
 
-It writes a 9.9 s 1080x1920 60 fps `.mp4` and a `.png` to `designs/mono/out/` and prints both paths. A render takes about 3 minutes.
+Any Python with `tools/story-card/requirements.txt` installed works too.
+
+It writes a 9.9 s 1080x1920 60 fps `.mp4` and a `.png` to `~/Videos/media-cards` and prints both paths. Never put render output in the repo. A render takes about 3 minutes.
 
 - Look at the PNG before reporting (right cover, title fits).
 - Sounds are keyboard thocks only; never add chimes. `--silent` leaves them out.
-- If `card_mono.exe` is missing, run `bash build.sh` in `designs/mono` first.
-- If `~/Documents/media-cards` doesn't exist on this machine, log the entry and say the video was skipped.
+- If it says the film is not built, run `bash tools/story-card/build.sh` first.
+- If the renderer can't run on this machine, log the entry and say the video was skipped.
 
 ## 5. Commit and push
 
