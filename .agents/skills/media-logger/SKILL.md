@@ -1,56 +1,79 @@
 ---
 name: media-logger
-description: Dedicated workspace skill for logging, cataloging, formatting, and updating media entries (movies, anime, games, manga, books) in lib/media_database.json.
+description: Log a movie, anime, game, manga or book to the media log (lib/media_database.json) and render its story-card video. Use for "log X", "I watched/played/read X", or edits to a log entry.
 ---
 
-# Media Logger Skill
+# Media Logger
 
-This skill guides the agent on how to manage, log, and maintain media entries in Artem's personal website.
+Log the entry, check it, make its video. One file, used by both Antigravity and Claude Code.
 
-## Media Database Specifications
+## 1. Gather
 
-- **Database File**: `lib/media_database.json`
-- **Data Model**: Defined in `lib/mediaService.ts`
-- **Frontend Views**:
-  - `app/media/page.tsx` (Gallery grid with filters, search, rating slider, and detailed item modal)
-  - `components/LastMediaWidget.tsx` (Interactive highlight card showing the most recently watched/completed item)
+| Field | Rule |
+| :--- | :--- |
+| `title` | Official title. Match how the series is already titled in the log. |
+| `type` | `movie`, `anime`, `game`, `manga`, `light novel` or `book`. |
+| `completed` / `started` | `DD-MM-YYYY`. No date given: use today and say so. |
+| `rating` | `"0.5"` to `"5.0"`, only if the user gave one. |
+| `body` | The user's own words only. Never write a review for them. |
+| `director`, `released` | Optional facts, as strings. |
+| `eps` / `total episodes`, `format`, `genre` | Optional. |
+| `cover_link` | Direct image URL, see below. |
 
-## Entry Schema & Conventions
+Omit anything unknown.
 
-Each item in `lib/media_database.json` is a JSON object with the following fields:
+Covers:
+- Movies: Letterboxd poster. The film page's HTML holds an `a.ltrbxd.com/resized/film-poster/...` URL; use its `-0-230-0-345-crop` size.
+- Anime and manga: AniList (`s4.anilist.co/file/anilistcdn/...`).
+- Games: IGDB (`images.igdb.com/igdb/image/upload/t_cover_big_2x/...`).
 
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `title` | `string` (Required) | The official title of the work. |
-| `type` | `string` (Required) | `"movie"`, `"anime"`, `"game"`, `"manga"`, `"light novel"`, or `"book"`. |
-| `rating` | `string` (Optional) | Rating string from `"0.5"` to `"5.0"` (e.g. `"4.0"`, `"5.0"`). Omit if unrated. |
-| `started` | `string` (Optional) | Date started in `DD-MM-YYYY` format (e.g. `"12-09-2026"`). |
-| `completed` | `string` (Optional) | Date completed/watched in `DD-MM-YYYY` format (e.g. `"12-09-2026"`). |
-| `cover_link` | `string` (Recommended) | Direct URL to poster image. |
-| `body` | `string` (Optional) | Notes, review commentary, or viewing context (e.g., `"Rewatched on IMAX"`). Displayed in the item modal under Notes and on `LastMediaWidget`. |
-| `director` | `string` (Optional) | Director name (e.g. `"William Wyler"`, `"Wes Anderson"`). |
-| `released` | `string` (Optional) | Release year (e.g. `"1953"`, `"2026"`). |
-| `format` | `string` (Optional) | Viewing format if applicable (e.g. `"IMAX"`). |
-| `genre` | `string` (Optional) | Genre tag(s). |
-| `eps` / `total episodes` | `string` (Optional) | Episode counts for anime/series. |
+Open the URL and check it returns an image of the right work.
 
-## Cover Image Sources
+## 2. Insert
 
-- **Movies**: Letterboxd 230x345 cropped poster (`https://a.ltrbxd.com/resized/film-poster/...-0-230-0-345-crop.jpg...`) or Wikimedia Commons / Wikipedia.
-- **Anime & Manga**: AniList CDN (`https://s4.anilist.co/file/anilistcdn/media/anime/cover/...`).
-- **Games**: IGDB CDN (`https://images.igdb.com/igdb/image/upload/t_cover_big_2x/...`).
+Search the log first so you don't add a duplicate (a rewatch updates the existing entry).
+Insert into `lib/media_database.json` in alphabetical order by `title`. Edit only that spot; don't reformat the file.
 
-## Ordering & Insertion
+## 3. Check
 
-- Entries in `lib/media_database.json` must remain sorted **alphabetically by `title`** (A to Z, case-insensitive). Non-ASCII characters (e.g., Japanese characters) sort at the end.
-- When adding a new item, locate its alphabetical position and insert it there.
+```
+node -e "require('./lib/media_database.json')"
+npm run build
+```
 
-## Quality & Validation Checklist
+## 4. Video
 
-1. Verify cover image URL returns HTTP 200 and image headers.
-2. Verify dates are formatted as `DD-MM-YYYY` (e.g., September 12, 2026 $\rightarrow$ `12-09-2026`).
-3. Verify JSON syntax remains valid:
-   ```bash
-   node -e "require('./lib/media_database.json')"
-   ```
-4. Check that `npm run build` passes cleanly.
+The renderer lives outside the repo, in `~/Documents/media-cards`. Pass the exact title and type.
+
+PowerShell:
+```powershell
+& "$HOME\Documents\media-cards\.venv\Scripts\python.exe" "$HOME\Documents\media-cards\designs\sao\design.py" "<title>" --type <type>
+```
+
+Bash:
+```bash
+~/Documents/media-cards/.venv/Scripts/python ~/Documents/media-cards/designs/sao/design.py "<title>" --type <type>
+```
+
+It writes a 6 s 1080x1920 `.mp4` and a `.png` to `designs/sao/out/` and prints both paths.
+
+- Look at the PNG before reporting (right cover, title fits).
+- Sound effects are unlicensed game-menu rips. Add `--silent` if the user wants a clean upload.
+- If `card_sao.exe` is missing, run `bash build.sh` in `designs/sao` first.
+- If `~/Documents/media-cards` doesn't exist on this machine, log the entry and say the video was skipped.
+
+## 5. Commit and push
+
+**Always commit and push a log automatically, without asking.** Do this once step 3 passes; a failed video render doesn't block it.
+
+```
+git add lib/media_database.json
+git commit -m "Log <title>"
+git push
+```
+
+Commit only the log file, so unrelated work in the tree stays out. If the build fails or the push is rejected, stop and report it; never force-push.
+
+## 6. Report
+
+Say what was logged (title, date, rating if any), anything you assumed, the video path, and whether the push went through.
