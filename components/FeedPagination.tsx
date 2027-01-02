@@ -29,7 +29,7 @@ export default function FeedPagination({
   };
 
   return (
-    <div className="flex items-center justify-center gap-2 mt-8 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+    <div className="flex items-center justify-center gap-2 mt-8">
       <button
         onClick={handlePrevious}
         disabled={currentPage === 1}
